@@ -1,0 +1,9 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   7%|▋         | 27/398 [00:00<00:01, 258.57it/s]Loading weights:  20%|██        | 81/398 [00:00<00:00, 415.32it/s]Loading weights:  33%|███▎      | 133/398 [00:00<00:00, 454.64it/s]Loading weights:  48%|████▊     | 190/398 [00:00<00:00, 496.65it/s]Loading weights:  62%|██████▏   | 245/398 [00:00<00:00, 513.05it/s]Loading weights:  75%|███████▌  | 300/398 [00:00<00:00, 525.39it/s]Loading weights:  89%|████████▉ | 356/398 [00:00<00:00, 530.71it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 507.23it/s]
+layers=36 hidden=2560
+hook payload: {'is_tensor': True, 'shape': (1, 9, 2560)}
+determinism max|d| = 0.0
+orthonormality err = 3.5762786865234375e-07
+residual proj after ablation = 1.9073486328125e-05
+max |delta logit| = 3.208984375
+PASS: hook reads and writes the residual stream correctly
