@@ -40,7 +40,6 @@ print(f"{len(chunks)} chunks x {a.seq_len} tokens", flush=True)
 
 BANDS = {}
 for lo, hi in [(26,29),(28,31),(30,33),(32,35),(26,31),(28,33),(24,27),(25,30),(27,32),(29,34),(24,31),(26,35)]:
-               (16,31),(24,31),(15,28),(14,33),(12,35),(10,35)]:
     BANDS[f"L{lo}-{hi}"] = (lo, min(hi, L-1))
 
 def make_hook(excl, mode, gen):

@@ -1,0 +1,15 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+=== DEFAULT (no flag) ===
+'<|im_start|>user\nWhat is 2+2?<|im_end|>\n<|im_start|>assistant\n'
+
+=== enable_thinking=False ===
+'<|im_start|>user\nWhat is 2+2?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n'
+
+=== enable_thinking=True ===
+'<|im_start|>user\nWhat is 2+2?<|im_end|>\n<|im_start|>assistant\n'
+
+=== VERDICT ===
+flag changes output : True
+True vs False differ: True
+'<think>' in default: False
+'<think>' in no_think: True

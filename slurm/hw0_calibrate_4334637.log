@@ -1,0 +1,30 @@
+## SLURM PROLOG ###############################################################
+##    Job ID : 4334637
+##  Job Name : hw0_calibrate
+##  Nodelist : gpu1503
+##      CPUs : 1
+##  Mem/Node : 65536 MB
+## Directory : /oscar/home/opatil3/cs2881-hw0
+##   Job Started : Tue Jul 28 03:11:46 AM EDT 2026
+###############################################################################
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   7%|▋         | 26/398 [00:00<00:01, 259.20it/s]Loading weights:  18%|█▊        | 70/398 [00:00<00:00, 354.78it/s]Loading weights:  29%|██▊       | 114/398 [00:00<00:00, 387.13it/s]Loading weights:  40%|███▉      | 158/398 [00:00<00:00, 402.12it/s]Loading weights:  51%|█████     | 203/398 [00:00<00:00, 411.16it/s]Loading weights:  62%|██████▏   | 247/398 [00:00<00:00, 413.53it/s]Loading weights:  73%|███████▎  | 289/398 [00:00<00:00, 412.73it/s]Loading weights:  84%|████████▎ | 333/398 [00:00<00:00, 419.18it/s]Loading weights:  94%|█████████▍| 375/398 [00:00<00:00, 416.24it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 405.88it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+layers=36 hidden=2560 vocab=151936
+24 chunks x 256 tokens
+clean pass done in 2s
+L26-29     n= 4  jspace=0.700  random=0.852   (10s)
+L28-31     n= 4  jspace=0.658  random=0.857   (18s)
+L30-33     n= 4  jspace=0.610  random=0.870   (26s)
+L32-35     n= 4  jspace=0.489  random=0.759   (35s)
+L26-31     n= 6  jspace=0.640  random=0.832   (46s)
+L28-33     n= 6  jspace=0.604  random=0.843   (57s)
+L24-27     n= 4  jspace=0.748  random=0.841   (65s)
+L25-30     n= 6  jspace=0.666  random=0.830   (76s)
+L27-32     n= 6  jspace=0.641  random=0.833   (87s)
+L29-34     n= 6  jspace=0.515  random=0.849   (98s)
+L24-31     n= 8  jspace=0.635  random=0.802   (112s)
+L26-35     n=10  jspace=0.484  random=0.742   (128s)
+light   target 0.87 -> L24-27  jspace=0.748  random=0.841
+medium  target 0.75 -> L24-27  jspace=0.748  random=0.841
+heavy   target 0.65 -> L28-31  jspace=0.658  random=0.857
+wrote results/calibration_late.json
