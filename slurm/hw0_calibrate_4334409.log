@@ -1,0 +1,13 @@
+## SLURM PROLOG ###############################################################
+##    Job ID : 4334409
+##  Job Name : hw0_calibrate
+##  Nodelist : gpu2102
+##      CPUs : 1
+##  Mem/Node : 65536 MB
+## Directory : /oscar/home/opatil3/cs2881-hw0
+##   Job Started : Mon Jul 27 08:26:33 PM EDT 2026
+###############################################################################
+  File "/oscar/home/opatil3/cs2881-hw0/scripts/02_calibrate_bands.py", line 43
+    (16,31),(24,31),(15,28),(14,33),(12,35),(10,35)]:
+                                                   ^
+SyntaxError: unmatched ']'
