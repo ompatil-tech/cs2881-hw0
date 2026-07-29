@@ -80,6 +80,8 @@ sharply toward the end of the model:
 | L24-31 | 0.635 | 0.802 | 1.84x |
 | L29-34 | 0.515 | 0.849 | **3.22x** |
 
+![main effect](figures/fig1_main_effect.png)
+
 **Main result — chain of thought, band L29-34** (Wilson 95% CI, n=100):
 
 | dataset | clean | J-space | random |
@@ -90,6 +92,8 @@ sharply toward the end of the model:
 J-space ablation cuts GSM8K accuracy by more than half and MATH-500 by a
 factor of five. The random control, at the same layers with the same k, does
 nothing at all — both control cells sit inside the clean confidence interval.
+
+![band comparison](figures/fig2_band_comparison.png)
 
 **The same ablation at a weaker band does nothing:**
 
