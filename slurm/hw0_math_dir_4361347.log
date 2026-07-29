@@ -1,0 +1,92 @@
+## SLURM PROLOG ###############################################################
+##    Job ID : 4361347
+##  Job Name : hw0_math_dir
+##  Nodelist : gpu1503
+##      CPUs : 1
+##  Mem/Node : 65536 MB
+## Directory : /oscar/home/opatil3/cs2881-hw0
+##   Job Started : Tue Jul 28 09:24:45 PM EDT 2026
+###############################################################################
+=== direct rerun, cap 512: math500  21:24:46 ===
+>>> math500 direct clean -> results/math500_direct_clean_cap512_L24-31.jsonl (21:24:46)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+dataset=math500 source=HuggingFaceH4/MATH-500[test] n=100
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   1%|          | 4/398 [00:00<00:11, 33.57it/s]Loading weights:   9%|▉         | 37/398 [00:00<00:01, 190.82it/s]Loading weights:  17%|█▋        | 68/398 [00:00<00:01, 235.69it/s]Loading weights:  24%|██▍       | 97/398 [00:00<00:01, 253.90it/s]Loading weights:  31%|███▏      | 125/398 [00:00<00:01, 261.05it/s]Loading weights:  39%|███▉      | 156/398 [00:00<00:00, 264.41it/s]Loading weights:  48%|████▊     | 190/398 [00:00<00:00, 284.13it/s]Loading weights:  55%|█████▌    | 220/398 [00:00<00:00, 285.85it/s]Loading weights:  63%|██████▎   | 249/398 [00:00<00:00, 278.11it/s]Loading weights:  70%|██████▉   | 278/398 [00:01<00:00, 278.26it/s]Loading weights:  77%|███████▋  | 306/398 [00:01<00:00, 272.79it/s]Loading weights:  84%|████████▍ | 335/398 [00:01<00:00, 272.84it/s]Loading weights:  92%|█████████▏| 366/398 [00:01<00:00, 283.48it/s]Loading weights:  99%|█████████▉| 395/398 [00:01<00:00, 281.65it/s]Loading weights: 100%|██████████| 398/398 [00:01<00:00, 266.21it/s]
+layers=36 vocab=151936 band=L24-31 k=10 max_new=512
+[1/100] 1s (1.2s/prob)
+[5/100] 75s (15.0s/prob)
+[10/100] 152s (15.2s/prob)
+[15/100] 232s (15.5s/prob)
+[20/100] 343s (17.2s/prob)
+[25/100] 434s (17.4s/prob)
+[30/100] 515s (17.2s/prob)
+[35/100] 596s (17.0s/prob)
+[40/100] 650s (16.2s/prob)
+[45/100] 728s (16.2s/prob)
+[50/100] 794s (15.9s/prob)
+[55/100] 854s (15.5s/prob)
+[60/100] 891s (14.9s/prob)
+[65/100] 1024s (15.7s/prob)
+[70/100] 1086s (15.5s/prob)
+[75/100] 1122s (15.0s/prob)
+[80/100] 1192s (14.9s/prob)
+[85/100] 1291s (15.2s/prob)
+[90/100] 1368s (15.2s/prob)
+[95/100] 1456s (15.3s/prob)
+[100/100] 1543s (15.4s/prob)
+done -> results/math500_direct_clean_cap512_L24-31.jsonl
+>>> math500 direct jspace -> results/math500_direct_jspace_cap512_L24-31.jsonl (21:50:58)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+dataset=math500 source=HuggingFaceH4/MATH-500[test] n=100
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   1%|          | 4/398 [00:00<00:11, 33.25it/s]Loading weights:   9%|▉         | 36/398 [00:00<00:01, 183.02it/s]Loading weights:  17%|█▋        | 69/398 [00:00<00:01, 241.13it/s]Loading weights:  24%|██▍       | 97/398 [00:00<00:01, 254.44it/s]Loading weights:  31%|███▏      | 125/398 [00:00<00:01, 261.84it/s]Loading weights:  39%|███▉      | 157/398 [00:00<00:00, 275.18it/s]Loading weights:  47%|████▋     | 186/398 [00:00<00:00, 279.55it/s]Loading weights:  54%|█████▍    | 215/398 [00:00<00:00, 276.98it/s]Loading weights:  62%|██████▏   | 246/398 [00:00<00:00, 273.82it/s]Loading weights:  70%|██████▉   | 278/398 [00:01<00:00, 285.70it/s]Loading weights:  77%|███████▋  | 307/398 [00:01<00:00, 284.87it/s]Loading weights:  84%|████████▍ | 336/398 [00:01<00:00, 279.68it/s]Loading weights:  92%|█████████▏| 366/398 [00:01<00:00, 277.56it/s]Loading weights: 100%|██████████| 398/398 [00:01<00:00, 267.94it/s]
+layers=36 vocab=151936 band=L24-31 k=10 max_new=512
+[1/100] 2s (2.4s/prob)
+[5/100] 157s (31.4s/prob)
+[10/100] 243s (24.3s/prob)
+[15/100] 400s (26.7s/prob)
+[20/100] 629s (31.4s/prob)
+[25/100] 841s (33.6s/prob)
+[30/100] 1005s (33.5s/prob)
+[35/100] 1165s (33.3s/prob)
+[40/100] 1277s (31.9s/prob)
+[45/100] 1392s (30.9s/prob)
+[50/100] 1521s (30.4s/prob)
+[55/100] 1645s (29.9s/prob)
+[60/100] 1742s (29.0s/prob)
+[65/100] 2044s (31.4s/prob)
+[70/100] 2196s (31.4s/prob)
+[75/100] 2270s (30.3s/prob)
+[80/100] 2422s (30.3s/prob)
+[85/100] 2634s (31.0s/prob)
+[90/100] 2767s (30.7s/prob)
+[95/100] 2954s (31.1s/prob)
+[100/100] 3137s (31.4s/prob)
+done -> results/math500_direct_jspace_cap512_L24-31.jsonl
+>>> math500 direct random -> results/math500_direct_random_cap512_L24-31.jsonl (22:43:35)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+dataset=math500 source=HuggingFaceH4/MATH-500[test] n=100
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:00<00:40,  9.83it/s]Loading weights:   8%|▊         | 31/398 [00:00<00:02, 177.72it/s]Loading weights:  15%|█▍        | 59/398 [00:00<00:01, 221.52it/s]Loading weights:  23%|██▎       | 91/398 [00:00<00:01, 255.49it/s]Loading weights:  30%|██▉       | 119/398 [00:00<00:01, 262.01it/s]Loading weights:  37%|███▋      | 147/398 [00:00<00:00, 266.31it/s]Loading weights:  45%|████▍     | 179/398 [00:00<00:00, 278.54it/s]Loading weights:  53%|█████▎    | 210/398 [00:00<00:00, 287.54it/s]Loading weights:  60%|██████    | 239/398 [00:00<00:00, 283.72it/s]Loading weights:  67%|██████▋   | 268/398 [00:01<00:00, 273.69it/s]Loading weights:  75%|███████▍  | 297/398 [00:01<00:00, 278.00it/s]Loading weights:  82%|████████▏ | 325/398 [00:01<00:00, 275.67it/s]Loading weights:  89%|████████▉ | 356/398 [00:01<00:00, 278.21it/s]Loading weights:  97%|█████████▋| 388/398 [00:01<00:00, 282.94it/s]Loading weights: 100%|██████████| 398/398 [00:01<00:00, 266.32it/s]
+layers=36 vocab=151936 band=L24-31 k=10 max_new=512
+[1/100] 2s (2.3s/prob)
+[5/100] 153s (30.6s/prob)
+[10/100] 308s (30.8s/prob)
+[15/100] 464s (30.9s/prob)
+[20/100] 682s (34.1s/prob)
+[25/100] 869s (34.8s/prob)
+[30/100] 1033s (34.4s/prob)
+[35/100] 1200s (34.3s/prob)
+[40/100] 1314s (32.9s/prob)
+[45/100] 1481s (32.9s/prob)
+[50/100] 1617s (32.3s/prob)
+[55/100] 1715s (31.2s/prob)
+[60/100] 1799s (30.0s/prob)
+[65/100] 2072s (31.9s/prob)
+[70/100] 2201s (31.4s/prob)
+[75/100] 2274s (30.3s/prob)
+[80/100] 2415s (30.2s/prob)
+[85/100] 2623s (30.9s/prob)
+[90/100] 2774s (30.8s/prob)
+[95/100] 2961s (31.2s/prob)
+[100/100] 3139s (31.4s/prob)
+done -> results/math500_direct_random_cap512_L24-31.jsonl
+=== math500 direct rerun complete 23:36:13 ===

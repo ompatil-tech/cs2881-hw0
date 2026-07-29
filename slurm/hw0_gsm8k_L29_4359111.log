@@ -15,3 +15,159 @@ dataset=gsm8k source=openai/gsm8k[main/test] n=100
 layers=36 vocab=151936 band=L29-34 k=10 max_new=48
 [1/100] 3s (3.2s/prob)
 [5/100] 11s (2.3s/prob)
+[10/100] 21s (2.1s/prob)
+[15/100] 32s (2.1s/prob)
+[20/100] 42s (2.1s/prob)
+[25/100] 51s (2.0s/prob)
+[30/100] 61s (2.0s/prob)
+[35/100] 71s (2.0s/prob)
+[40/100] 81s (2.0s/prob)
+[45/100] 91s (2.0s/prob)
+[50/100] 102s (2.0s/prob)
+[55/100] 112s (2.0s/prob)
+[60/100] 120s (2.0s/prob)
+[65/100] 131s (2.0s/prob)
+[70/100] 141s (2.0s/prob)
+[75/100] 151s (2.0s/prob)
+[80/100] 161s (2.0s/prob)
+[85/100] 171s (2.0s/prob)
+[90/100] 181s (2.0s/prob)
+[95/100] 192s (2.0s/prob)
+[100/100] 202s (2.0s/prob)
+done -> results/gsm8k_direct_clean_L29-34.jsonl
+>>> gsm8k direct jspace -> results/gsm8k_direct_jspace_L29-34.jsonl  (18:34:04)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+dataset=gsm8k source=openai/gsm8k[main/test] n=100
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   7%|▋         | 27/398 [00:00<00:01, 264.91it/s]Loading weights:  20%|██        | 81/398 [00:00<00:00, 421.79it/s]Loading weights:  34%|███▍      | 137/398 [00:00<00:00, 476.21it/s]Loading weights:  48%|████▊     | 192/398 [00:00<00:00, 504.15it/s]Loading weights:  63%|██████▎   | 251/398 [00:00<00:00, 531.11it/s]Loading weights:  77%|███████▋  | 308/398 [00:00<00:00, 541.72it/s]Loading weights:  91%|█████████ | 363/398 [00:00<00:00, 543.42it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 516.17it/s]
+layers=36 vocab=151936 band=L29-34 k=10 max_new=48
+[1/100] 5s (5.1s/prob)
+[5/100] 22s (4.3s/prob)
+[10/100] 43s (4.3s/prob)
+[15/100] 65s (4.3s/prob)
+[20/100] 86s (4.3s/prob)
+[25/100] 105s (4.2s/prob)
+[30/100] 127s (4.2s/prob)
+[35/100] 148s (4.2s/prob)
+[40/100] 170s (4.2s/prob)
+[45/100] 191s (4.2s/prob)
+[50/100] 213s (4.3s/prob)
+[55/100] 234s (4.3s/prob)
+[60/100] 251s (4.2s/prob)
+[65/100] 273s (4.2s/prob)
+[70/100] 294s (4.2s/prob)
+[75/100] 316s (4.2s/prob)
+[80/100] 337s (4.2s/prob)
+[85/100] 359s (4.2s/prob)
+[90/100] 380s (4.2s/prob)
+[95/100] 402s (4.2s/prob)
+[100/100] 423s (4.2s/prob)
+done -> results/gsm8k_direct_jspace_L29-34.jsonl
+>>> gsm8k direct random -> results/gsm8k_direct_random_L29-34.jsonl  (18:41:24)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+dataset=gsm8k source=openai/gsm8k[main/test] n=100
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   7%|▋         | 27/398 [00:00<00:01, 258.94it/s]Loading weights:  20%|██        | 80/398 [00:00<00:00, 413.49it/s]Loading weights:  34%|███▍      | 136/398 [00:00<00:00, 468.85it/s]Loading weights:  48%|████▊     | 191/398 [00:00<00:00, 490.14it/s]Loading weights:  62%|██████▏   | 246/398 [00:00<00:00, 504.73it/s]Loading weights:  75%|███████▌  | 300/398 [00:00<00:00, 515.21it/s]Loading weights:  88%|████████▊ | 352/398 [00:00<00:00, 514.12it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 494.18it/s]
+layers=36 vocab=151936 band=L29-34 k=10 max_new=48
+[1/100] 4s (4.4s/prob)
+[5/100] 21s (4.2s/prob)
+[10/100] 41s (4.1s/prob)
+[15/100] 62s (4.1s/prob)
+[20/100] 83s (4.1s/prob)
+[25/100] 101s (4.0s/prob)
+[30/100] 121s (4.0s/prob)
+[35/100] 142s (4.1s/prob)
+[40/100] 163s (4.1s/prob)
+[45/100] 183s (4.1s/prob)
+[50/100] 204s (4.1s/prob)
+[55/100] 225s (4.1s/prob)
+[60/100] 245s (4.1s/prob)
+[65/100] 266s (4.1s/prob)
+[70/100] 286s (4.1s/prob)
+[75/100] 307s (4.1s/prob)
+[80/100] 328s (4.1s/prob)
+[85/100] 348s (4.1s/prob)
+[90/100] 369s (4.1s/prob)
+[95/100] 389s (4.1s/prob)
+[100/100] 410s (4.1s/prob)
+done -> results/gsm8k_direct_random_L29-34.jsonl
+>>> gsm8k cot clean -> results/gsm8k_cot_clean_L29-34.jsonl  (18:48:30)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+dataset=gsm8k source=openai/gsm8k[main/test] n=100
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   7%|▋         | 27/398 [00:00<00:01, 261.33it/s]Loading weights:  20%|██        | 81/398 [00:00<00:00, 420.85it/s]Loading weights:  34%|███▍      | 136/398 [00:00<00:00, 469.77it/s]Loading weights:  48%|████▊     | 191/398 [00:00<00:00, 491.91it/s]Loading weights:  62%|██████▏   | 245/398 [00:00<00:00, 497.78it/s]Loading weights:  76%|███████▌  | 301/398 [00:00<00:00, 509.88it/s]Loading weights:  89%|████████▉ | 354/398 [00:00<00:00, 514.53it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 494.48it/s]
+layers=36 vocab=151936 band=L29-34 k=10 max_new=512
+[1/100] 9s (9.4s/prob)
+[5/100] 44s (8.9s/prob)
+[10/100] 120s (12.0s/prob)
+[15/100] 181s (12.1s/prob)
+[20/100] 244s (12.2s/prob)
+[25/100] 294s (11.8s/prob)
+[30/100] 344s (11.5s/prob)
+[35/100] 393s (11.2s/prob)
+[40/100] 453s (11.3s/prob)
+[45/100] 513s (11.4s/prob)
+[50/100] 573s (11.5s/prob)
+[55/100] 638s (11.6s/prob)
+[60/100] 680s (11.3s/prob)
+[65/100] 739s (11.4s/prob)
+[70/100] 789s (11.3s/prob)
+[75/100] 829s (11.0s/prob)
+[80/100] 892s (11.1s/prob)
+[85/100] 929s (10.9s/prob)
+[90/100] 993s (11.0s/prob)
+[95/100] 1062s (11.2s/prob)
+[100/100] 1116s (11.2s/prob)
+done -> results/gsm8k_cot_clean_L29-34.jsonl
+>>> gsm8k cot jspace -> results/gsm8k_cot_jspace_L29-34.jsonl  (19:07:24)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+dataset=gsm8k source=openai/gsm8k[main/test] n=100
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   7%|▋         | 27/398 [00:00<00:01, 258.73it/s]Loading weights:  20%|██        | 81/398 [00:00<00:00, 420.19it/s]Loading weights:  34%|███▍      | 136/398 [00:00<00:00, 468.93it/s]Loading weights:  48%|████▊     | 190/398 [00:00<00:00, 495.51it/s]Loading weights:  60%|██████    | 240/398 [00:00<00:00, 496.18it/s]Loading weights:  73%|███████▎  | 290/398 [00:00<00:00, 494.09it/s]Loading weights:  87%|████████▋ | 345/398 [00:00<00:00, 510.96it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 492.12it/s]
+layers=36 vocab=151936 band=L29-34 k=10 max_new=512
+[1/100] 17s (16.8s/prob)
+[5/100] 126s (25.3s/prob)
+[10/100] 279s (27.9s/prob)
+[15/100] 467s (31.1s/prob)
+[20/100] 662s (33.1s/prob)
+[25/100] 810s (32.4s/prob)
+[30/100] 1036s (34.5s/prob)
+[35/100] 1187s (33.9s/prob)
+[40/100] 1382s (34.5s/prob)
+[45/100] 1585s (35.2s/prob)
+[50/100] 1741s (34.8s/prob)
+[55/100] 1939s (35.3s/prob)
+[60/100] 2101s (35.0s/prob)
+[65/100] 2270s (34.9s/prob)
+[70/100] 2417s (34.5s/prob)
+[75/100] 2579s (34.4s/prob)
+[80/100] 2777s (34.7s/prob)
+[85/100] 2890s (34.0s/prob)
+[90/100] 3060s (34.0s/prob)
+[95/100] 3186s (33.5s/prob)
+[100/100] 3306s (33.1s/prob)
+done -> results/gsm8k_cot_jspace_L29-34.jsonl
+>>> gsm8k cot random -> results/gsm8k_cot_random_L29-34.jsonl  (20:02:47)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+dataset=gsm8k source=openai/gsm8k[main/test] n=100
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   7%|▋         | 27/398 [00:00<00:01, 259.84it/s]Loading weights:  20%|██        | 81/398 [00:00<00:00, 420.63it/s]Loading weights:  34%|███▍      | 135/398 [00:00<00:00, 474.51it/s]Loading weights:  48%|████▊     | 190/398 [00:00<00:00, 495.36it/s]Loading weights:  61%|██████    | 242/398 [00:00<00:00, 502.18it/s]Loading weights:  74%|███████▎  | 293/398 [00:00<00:00, 500.88it/s]Loading weights:  87%|████████▋ | 345/398 [00:00<00:00, 506.83it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 493.09it/s]
+layers=36 vocab=151936 band=L29-34 k=10 max_new=512
+[1/100] 22s (21.6s/prob)
+[5/100] 100s (20.1s/prob)
+[10/100] 258s (25.8s/prob)
+[15/100] 366s (24.4s/prob)
+[20/100] 498s (24.9s/prob)
+[25/100] 597s (23.9s/prob)
+[30/100] 710s (23.7s/prob)
+[35/100] 817s (23.3s/prob)
+[40/100] 944s (23.6s/prob)
+[45/100] 1067s (23.7s/prob)
+[50/100] 1178s (23.6s/prob)
+[55/100] 1320s (24.0s/prob)
+[60/100] 1397s (23.3s/prob)
+[65/100] 1524s (23.4s/prob)
+[70/100] 1622s (23.2s/prob)
+[75/100] 1708s (22.8s/prob)
+[80/100] 1835s (22.9s/prob)
+[85/100] 1913s (22.5s/prob)
+[90/100] 2029s (22.5s/prob)
+[95/100] 2159s (22.7s/prob)
+[100/100] 2262s (22.6s/prob)
+done -> results/gsm8k_cot_random_L29-34.jsonl
+=== gsm8k complete 20:40:45 ===

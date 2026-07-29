@@ -1,0 +1,92 @@
+## SLURM PROLOG ###############################################################
+##    Job ID : 4361346
+##  Job Name : hw0_gsm8k_dir
+##  Nodelist : gpu1501
+##      CPUs : 1
+##  Mem/Node : 65536 MB
+## Directory : /oscar/home/opatil3/cs2881-hw0
+##   Job Started : Tue Jul 28 08:40:55 PM EDT 2026
+###############################################################################
+=== direct rerun, cap 512: gsm8k  20:40:56 ===
+>>> gsm8k direct clean -> results/gsm8k_direct_clean_cap512_L24-31.jsonl (20:40:56)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+dataset=gsm8k source=openai/gsm8k[main/test] n=100
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:03<24:26,  3.69s/it]Loading weights:   1%|          | 2/398 [00:03<10:57,  1.66s/it]Loading weights:   1%|          | 4/398 [00:04<04:31,  1.45it/s]Loading weights:   1%|▏         | 5/398 [00:04<03:36,  1.82it/s]Loading weights:   2%|▏         | 9/398 [00:04<01:24,  4.63it/s]Loading weights:   3%|▎         | 11/398 [00:04<01:03,  6.07it/s]Loading weights:   4%|▎         | 14/398 [00:04<00:50,  7.59it/s]Loading weights:   4%|▍         | 16/398 [00:05<01:01,  6.21it/s]Loading weights:   5%|▌         | 20/398 [00:05<00:39,  9.48it/s]Loading weights:   6%|▌         | 23/398 [00:05<00:31, 11.96it/s]Loading weights:   7%|▋         | 26/398 [00:06<00:39,  9.37it/s]Loading weights:   7%|▋         | 28/398 [00:06<00:40,  9.21it/s]Loading weights:   8%|▊         | 31/398 [00:06<00:31, 11.53it/s]Loading weights:   9%|▊         | 34/398 [00:06<00:26, 13.93it/s]Loading weights:   9%|▉         | 36/398 [00:06<00:31, 11.67it/s]Loading weights:  10%|▉         | 38/398 [00:07<00:43,  8.29it/s]Loading weights:  11%|█         | 42/398 [00:07<00:29, 12.07it/s]Loading weights:  11%|█▏        | 45/398 [00:07<00:24, 14.55it/s]Loading weights:  12%|█▏        | 48/398 [00:07<00:31, 10.96it/s]Loading weights:  13%|█▎        | 50/398 [00:08<00:33, 10.46it/s]Loading weights:  13%|█▎        | 52/398 [00:08<00:29, 11.65it/s]Loading weights:  14%|█▍        | 56/398 [00:08<00:21, 16.15it/s]Loading weights:  15%|█▍        | 59/398 [00:08<00:30, 11.11it/s]Loading weights:  15%|█▌        | 61/398 [00:09<00:31, 10.61it/s]Loading weights:  16%|█▌        | 64/398 [00:09<00:25, 13.28it/s]Loading weights:  17%|█▋        | 67/398 [00:09<00:20, 15.80it/s]Loading weights:  18%|█▊        | 70/398 [00:09<00:28, 11.42it/s]Loading weights:  18%|█▊        | 72/398 [00:09<00:30, 10.54it/s]Loading weights:  19%|█▉        | 75/398 [00:10<00:24, 13.08it/s]Loading weights:  20%|█▉        | 78/398 [00:10<00:20, 15.59it/s]Loading weights:  20%|██        | 81/398 [00:10<00:29, 10.62it/s]Loading weights:  21%|██        | 83/398 [00:10<00:35,  8.77it/s]Loading weights:  22%|██▏       | 86/398 [00:11<00:28, 11.11it/s]Loading weights:  22%|██▏       | 89/398 [00:11<00:22, 13.69it/s]Loading weights:  23%|██▎       | 91/398 [00:11<00:24, 12.31it/s]Loading weights:  23%|██▎       | 93/398 [00:11<00:38,  7.96it/s]Loading weights:  24%|██▍       | 97/398 [00:12<00:28, 10.47it/s]Loading weights:  26%|██▌       | 102/398 [00:12<00:22, 13.21it/s]Loading weights:  26%|██▌       | 104/398 [00:12<00:31,  9.29it/s]Loading weights:  27%|██▋       | 108/398 [00:13<00:25, 11.25it/s]Loading weights:  28%|██▊       | 113/398 [00:13<00:21, 13.39it/s]Loading weights:  29%|██▉       | 115/398 [00:13<00:28,  9.97it/s]Loading weights:  30%|██▉       | 119/398 [00:13<00:20, 13.38it/s]Loading weights:  31%|███       | 122/398 [00:14<00:18, 15.29it/s]Loading weights:  31%|███▏      | 125/398 [00:14<00:24, 11.28it/s]Loading weights:  32%|███▏      | 127/398 [00:14<00:26, 10.23it/s]Loading weights:  33%|███▎      | 130/398 [00:14<00:21, 12.49it/s]Loading weights:  33%|███▎      | 133/398 [00:14<00:17, 14.90it/s]Loading weights:  34%|███▍      | 136/398 [00:15<00:23, 11.03it/s]Loading weights:  35%|███▍      | 138/398 [00:15<00:25, 10.21it/s]Loading weights:  35%|███▌      | 141/398 [00:15<00:20, 12.85it/s]Loading weights:  36%|███▌      | 144/398 [00:15<00:16, 15.50it/s]Loading weights:  37%|███▋      | 147/398 [00:16<00:22, 11.37it/s]Loading weights:  37%|███▋      | 149/398 [00:16<00:22, 10.85it/s]Loading weights:  38%|███▊      | 152/398 [00:16<00:18, 13.21it/s]Loading weights:  39%|███▊      | 154/398 [00:16<00:17, 13.98it/s]Loading weights:  39%|███▉      | 157/398 [00:16<00:18, 13.09it/s]Loading weights:  40%|███▉      | 159/398 [00:17<00:26,  8.86it/s]Loading weights:  41%|████      | 163/398 [00:17<00:18, 12.40it/s]Loading weights:  41%|████▏     | 165/398 [00:17<00:17, 13.53it/s]Loading weights:  42%|████▏     | 168/398 [00:17<00:18, 12.39it/s]Loading weights:  43%|████▎     | 170/398 [00:18<00:26,  8.56it/s]Loading weights:  44%|████▎     | 174/398 [00:18<00:17, 12.47it/s]Loading weights:  44%|████▍     | 177/398 [00:18<00:14, 14.95it/s]Loading weights:  45%|████▌     | 180/398 [00:19<00:20, 10.82it/s]Loading weights:  46%|████▌     | 182/398 [00:19<00:21, 10.07it/s]Loading weights:  46%|████▋     | 185/398 [00:19<00:17, 12.44it/s]Loading weights:  47%|████▋     | 188/398 [00:19<00:14, 14.90it/s]Loading weights:  48%|████▊     | 191/398 [00:20<00:19, 10.54it/s]Loading weights:  48%|████▊     | 193/398 [00:20<00:20, 10.12it/s]Loading weights:  49%|████▉     | 196/398 [00:20<00:16, 12.58it/s]Loading weights:  50%|█████     | 199/398 [00:20<00:13, 15.17it/s]Loading weights:  51%|█████     | 202/398 [00:20<00:18, 10.64it/s]Loading weights:  51%|█████▏    | 204/398 [00:21<00:19, 10.19it/s]Loading weights:  52%|█████▏    | 207/398 [00:21<00:14, 12.79it/s]Loading weights:  53%|█████▎    | 209/398 [00:21<00:13, 13.91it/s]Loading weights:  53%|█████▎    | 212/398 [00:21<00:14, 13.19it/s]Loading weights:  54%|█████▍    | 214/398 [00:22<00:21,  8.63it/s]Loading weights:  55%|█████▍    | 218/398 [00:22<00:14, 12.22it/s]Loading weights:  55%|█████▌    | 220/398 [00:22<00:13, 13.17it/s]Loading weights:  56%|█████▌    | 223/398 [00:22<00:13, 12.56it/s]Loading weights:  57%|█████▋    | 225/398 [00:23<00:20,  8.63it/s]Loading weights:  57%|█████▋    | 228/398 [00:23<00:15, 10.86it/s]Loading weights:  58%|█████▊    | 232/398 [00:23<00:11, 14.93it/s]Loading weights:  59%|█████▉    | 235/398 [00:23<00:14, 10.87it/s]Loading weights:  60%|█████▉    | 237/398 [00:24<00:15, 10.27it/s]Loading weights:  60%|██████    | 240/398 [00:24<00:12, 12.93it/s]Loading weights:  61%|██████    | 243/398 [00:24<00:09, 15.55it/s]Loading weights:  62%|██████▏   | 246/398 [00:24<00:13, 11.21it/s]Loading weights:  62%|██████▏   | 248/398 [00:24<00:13, 10.80it/s]Loading weights:  63%|██████▎   | 251/398 [00:25<00:10, 13.51it/s]Loading weights:  64%|██████▍   | 254/398 [00:25<00:08, 16.17it/s]Loading weights:  65%|██████▍   | 257/398 [00:25<00:12, 10.90it/s]Loading weights:  65%|██████▌   | 259/398 [00:25<00:13, 10.50it/s]Loading weights:  66%|██████▌   | 262/398 [00:25<00:10, 13.03it/s]Loading weights:  66%|██████▋   | 264/398 [00:26<00:09, 14.06it/s]Loading weights:  67%|██████▋   | 267/398 [00:26<00:09, 13.71it/s]Loading weights:  68%|██████▊   | 269/398 [00:26<00:14,  8.96it/s]Loading weights:  69%|██████▊   | 273/398 [00:26<00:09, 13.05it/s]Loading weights:  69%|██████▉   | 276/398 [00:26<00:08, 14.89it/s]Loading weights:  70%|███████   | 279/398 [00:27<00:10, 11.03it/s]Loading weights:  71%|███████   | 281/398 [00:27<00:11, 10.49it/s]Loading weights:  71%|███████▏  | 284/398 [00:27<00:08, 13.16it/s]Loading weights:  72%|███████▏  | 287/398 [00:27<00:07, 15.58it/s]Loading weights:  73%|███████▎  | 290/398 [00:28<00:09, 11.31it/s]Loading weights:  73%|███████▎  | 292/398 [00:28<00:09, 10.67it/s]Loading weights:  74%|███████▍  | 295/398 [00:28<00:07, 13.24it/s]Loading weights:  75%|███████▍  | 298/398 [00:28<00:06, 15.84it/s]Loading weights:  76%|███████▌  | 301/398 [00:29<00:08, 11.14it/s]Loading weights:  76%|███████▌  | 303/398 [00:29<00:09, 10.33it/s]Loading weights:  77%|███████▋  | 306/398 [00:29<00:07, 12.74it/s]Loading weights:  77%|███████▋  | 308/398 [00:29<00:06, 13.88it/s]Loading weights:  78%|███████▊  | 310/398 [00:29<00:07, 12.05it/s]Loading weights:  78%|███████▊  | 312/398 [00:30<00:07, 10.93it/s]Loading weights:  79%|███████▉  | 314/398 [00:30<00:08,  9.94it/s]Loading weights:  80%|███████▉  | 317/398 [00:30<00:06, 12.98it/s]Loading weights:  80%|████████  | 320/398 [00:30<00:05, 15.54it/s]Loading weights:  81%|████████  | 322/398 [00:30<00:05, 12.99it/s]Loading weights:  81%|████████▏ | 324/398 [00:31<00:08,  8.52it/s]Loading weights:  82%|████████▏ | 328/398 [00:31<00:05, 12.68it/s]Loading weights:  83%|████████▎ | 330/398 [00:31<00:05, 12.93it/s]Loading weights:  84%|████████▎ | 333/398 [00:31<00:05, 12.75it/s]Loading weights:  84%|████████▍ | 335/398 [00:32<00:07,  8.48it/s]Loading weights:  85%|████████▌ | 339/398 [00:32<00:04, 12.40it/s]Loading weights:  86%|████████▌ | 342/398 [00:32<00:03, 14.26it/s]Loading weights:  87%|████████▋ | 345/398 [00:33<00:05,  9.99it/s]Loading weights:  87%|████████▋ | 347/398 [00:33<00:05,  9.19it/s]Loading weights:  88%|████████▊ | 350/398 [00:33<00:04, 11.57it/s]Loading weights:  89%|████████▊ | 353/398 [00:33<00:03, 13.91it/s]Loading weights:  89%|████████▉ | 355/398 [00:33<00:03, 12.32it/s]Loading weights:  90%|████████▉ | 357/398 [00:34<00:04,  8.72it/s]Loading weights:  91%|█████████ | 361/398 [00:34<00:02, 12.90it/s]Loading weights:  91%|█████████▏| 364/398 [00:34<00:02, 15.24it/s]Loading weights:  92%|█████████▏| 367/398 [00:34<00:02, 10.83it/s]Loading weights:  93%|█████████▎| 369/398 [00:35<00:02, 10.29it/s]Loading weights:  93%|█████████▎| 372/398 [00:35<00:02, 12.66it/s]Loading weights:  94%|█████████▍| 374/398 [00:35<00:01, 13.85it/s]Loading weights:  95%|█████████▍| 377/398 [00:35<00:01, 13.18it/s]Loading weights:  95%|█████████▌| 379/398 [00:36<00:02,  8.50it/s]Loading weights:  96%|█████████▌| 383/398 [00:36<00:01, 12.42it/s]Loading weights:  97%|█████████▋| 386/398 [00:36<00:00, 14.31it/s]Loading weights:  98%|█████████▊| 389/398 [00:36<00:00, 10.44it/s]Loading weights:  98%|█████████▊| 391/398 [00:36<00:00, 10.01it/s]Loading weights:  99%|█████████▉| 394/398 [00:37<00:00, 12.22it/s]Loading weights: 100%|█████████▉| 397/398 [00:37<00:00, 14.59it/s]Loading weights: 100%|██████████| 398/398 [00:37<00:00, 10.69it/s]
+layers=36 vocab=151936 band=L24-31 k=10 max_new=512
+[1/100] 7s (6.7s/prob)
+[5/100] 33s (6.6s/prob)
+[10/100] 74s (7.4s/prob)
+[15/100] 121s (8.1s/prob)
+[20/100] 156s (7.8s/prob)
+[25/100] 187s (7.5s/prob)
+[30/100] 222s (7.4s/prob)
+[35/100] 255s (7.3s/prob)
+[40/100] 298s (7.4s/prob)
+[45/100] 332s (7.4s/prob)
+[50/100] 366s (7.3s/prob)
+[55/100] 399s (7.2s/prob)
+[60/100] 420s (7.0s/prob)
+[65/100] 453s (7.0s/prob)
+[70/100] 477s (6.8s/prob)
+[75/100] 512s (6.8s/prob)
+[80/100] 548s (6.9s/prob)
+[85/100] 576s (6.8s/prob)
+[90/100] 611s (6.8s/prob)
+[95/100] 643s (6.8s/prob)
+[100/100] 682s (6.8s/prob)
+done -> results/gsm8k_direct_clean_cap512_L24-31.jsonl
+>>> gsm8k direct jspace -> results/gsm8k_direct_jspace_cap512_L24-31.jsonl (20:53:34)
+dataset=gsm8k source=openai/gsm8k[main/test] n=100
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   9%|▉         | 37/398 [00:00<00:01, 342.87it/s]Loading weights:  18%|█▊        | 72/398 [00:00<00:01, 315.71it/s]Loading weights:  26%|██▋       | 105/398 [00:00<00:00, 321.71it/s]Loading weights:  35%|███▍      | 138/398 [00:00<00:00, 323.27it/s]Loading weights:  43%|████▎     | 171/398 [00:00<00:00, 320.46it/s]Loading weights:  53%|█████▎    | 212/398 [00:00<00:00, 349.03it/s]Loading weights:  63%|██████▎   | 252/398 [00:00<00:00, 363.57it/s]Loading weights:  75%|███████▌  | 299/398 [00:00<00:00, 389.84it/s]Loading weights:  85%|████████▍ | 338/398 [00:00<00:00, 371.18it/s]Loading weights:  95%|█████████▍| 378/398 [00:01<00:00, 370.41it/s]Loading weights: 100%|██████████| 398/398 [00:01<00:00, 353.79it/s]
+layers=36 vocab=151936 band=L24-31 k=10 max_new=512
+[1/100] 12s (11.7s/prob)
+[5/100] 58s (11.6s/prob)
+[10/100] 150s (15.0s/prob)
+[15/100] 273s (18.2s/prob)
+[20/100] 353s (17.7s/prob)
+[25/100] 405s (16.2s/prob)
+[30/100] 471s (15.7s/prob)
+[35/100] 534s (15.3s/prob)
+[40/100] 658s (16.5s/prob)
+[45/100] 744s (16.5s/prob)
+[50/100] 817s (16.3s/prob)
+[55/100] 931s (16.9s/prob)
+[60/100] 971s (16.2s/prob)
+[65/100] 1028s (15.8s/prob)
+[70/100] 1080s (15.4s/prob)
+[75/100] 1143s (15.2s/prob)
+[80/100] 1230s (15.4s/prob)
+[85/100] 1288s (15.1s/prob)
+[90/100] 1366s (15.2s/prob)
+[95/100] 1409s (14.8s/prob)
+[100/100] 1472s (14.7s/prob)
+done -> results/gsm8k_direct_jspace_cap512_L24-31.jsonl
+>>> gsm8k direct random -> results/gsm8k_direct_random_cap512_L24-31.jsonl (21:18:33)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+dataset=gsm8k source=openai/gsm8k[main/test] n=100
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   9%|▉         | 36/398 [00:00<00:01, 341.83it/s]Loading weights:  18%|█▊        | 71/398 [00:00<00:01, 300.35it/s]Loading weights:  26%|██▌       | 104/398 [00:00<00:00, 311.65it/s]Loading weights:  34%|███▍      | 137/398 [00:00<00:00, 314.98it/s]Loading weights:  43%|████▎     | 171/398 [00:00<00:00, 323.54it/s]Loading weights:  53%|█████▎    | 212/398 [00:00<00:00, 346.82it/s]Loading weights:  63%|██████▎   | 251/398 [00:00<00:00, 360.29it/s]Loading weights:  75%|███████▌  | 300/398 [00:00<00:00, 395.40it/s]Loading weights:  85%|████████▌ | 340/398 [00:00<00:00, 360.84it/s]Loading weights:  95%|█████████▍| 378/398 [00:01<00:00, 365.62it/s]Loading weights: 100%|██████████| 398/398 [00:01<00:00, 349.84it/s]
+layers=36 vocab=151936 band=L24-31 k=10 max_new=512
+[1/100] 13s (12.7s/prob)
+[5/100] 63s (12.6s/prob)
+[10/100] 139s (13.9s/prob)
+[15/100] 225s (15.0s/prob)
+[20/100] 294s (14.7s/prob)
+[25/100] 358s (14.3s/prob)
+[30/100] 425s (14.2s/prob)
+[35/100] 492s (14.0s/prob)
+[40/100] 572s (14.3s/prob)
+[45/100] 644s (14.3s/prob)
+[50/100] 716s (14.3s/prob)
+[55/100] 786s (14.3s/prob)
+[60/100] 823s (13.7s/prob)
+[65/100] 879s (13.5s/prob)
+[70/100] 932s (13.3s/prob)
+[75/100] 1000s (13.3s/prob)
+[80/100] 1074s (13.4s/prob)
+[85/100] 1126s (13.2s/prob)
+[90/100] 1194s (13.3s/prob)
+[95/100] 1258s (13.2s/prob)
+[100/100] 1332s (13.3s/prob)
+done -> results/gsm8k_direct_random_cap512_L24-31.jsonl
+=== gsm8k direct rerun complete 21:41:05 ===
