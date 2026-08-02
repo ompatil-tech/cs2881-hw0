@@ -146,8 +146,26 @@ of trusting the first accuracy table.
 50-77% of responses still hit the cap. The zeros confound difficulty with
 truncation.
 
-[PENDING: CoT at a 2048-token budget, band L29-34, to test whether the effect
-survives a larger budget or is an interaction with the cap.]
+**Does a larger budget rescue it? No.** Re-running chain of thought at a
+2048-token budget, band L29-34:
+
+| cell | acc @512 | acc @2048 | mean tokens @2048 | trunc% @2048 |
+|---|---|---|---|---|
+| GSM8K J-space | 0.410 | 0.400 | 1316 | 60% |
+| MATH-500 J-space | 0.100 | 0.130 | 1829 | 88% |
+| MATH-500 clean | 0.550 | **0.760** | 642 | 6% |
+
+The ablated model consumes almost the whole larger budget and does not
+recover. The clean model does: MATH-500 rises from 0.550 to 0.760 with
+truncation falling from 43% to 6%. So the extra budget helps an intact model
+substantially and an ablated one not at all.
+
+With both conditions at 2048 tokens, the fair comparison on MATH-500 is 0.760
+clean against 0.130 ablated, a drop of 0.630. My 512-token numbers understated
+the effect because the clean baseline was itself budget-limited.
+
+Among responses that do produce an answer, the ablated model is not less
+accurate: 0.975 against 0.929 on GSM8K, and 0.833 against 0.809 on MATH-500.
 
 ## 5. Analysis
 
@@ -168,14 +186,22 @@ avoid selecting for the result I wanted. Selectivity rose monotonically toward
 late layers, which is independently what the paper predicts: the logit lens
 agrees closely with the J-lens in late layers and diverges earlier.
 
-**The failure mode is non-termination, and this narrows the claim.** I would
+**The failure mode is non-termination, not corrupted arithmetic.** I would
 have written that ablation destroys reasoning. The decomposition says
-otherwise: on MATH-500, responses that finish are just as accurate as clean
-ones (0.900 vs 0.897). What breaks is the model's ability to stop. Two
-readings remain open. Either losing the thread is what internal-reasoning
-collapse looks like behaviourally, or a substantial part of the effect is an
-interaction with the token budget. The 2048-token run above is designed to
-separate them, and I would not claim the stronger version until it does.
+otherwise. Among responses that finish, the ablated model is as accurate as
+the clean one, and at a 2048-token budget slightly more so (0.975 vs 0.929 on
+GSM8K). What breaks is the ability to bring a chain of reasoning to a close.
+
+I considered that this might be an interaction with the token cap - the model
+rambling but eventually arriving - and tested it by quadrupling the budget.
+It is not. The ablated model spends 1316 and 1829 tokens without recovering,
+while the same increase lifts clean MATH-500 accuracy from 0.550 to 0.760.
+The extra room helps an intact model and does nothing for an ablated one.
+
+The caveat on the conditional accuracy is that it conditions on an outcome the
+treatment affects. Plausibly only the easiest problems complete under
+ablation, so the figure describes a selected subset rather than estimating a
+causal effect on answer quality.
 
 **H1 is disconfirmed, then dissolves.** I predicted chain of thought would
 protect against ablation. Raw protection is negative on both datasets. But I
