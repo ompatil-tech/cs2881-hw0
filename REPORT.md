@@ -1,6 +1,6 @@
 # J-space ablation and chain of thought on Qwen3-4B
 
-Om Nitin Patil — CS 2881R Homework Zero
+Om Nitin Patil -- CS 2881R Homework Zero
 Code: https://github.com/ompatil-tech/cs2881-hw0
 
 ## 1. Hypothesis
@@ -17,10 +17,10 @@ direct answering more than chain of thought.
 **H2.** That advantage should shrink as problems get harder (GSM8K >
 MATH-500 > AIME). Writing steps down only replaces internal memory for the
 parts that reach the page. On easy arithmetic that is nearly everything; on
-hard problems much of what is held never gets written — which approach was
-picked, what was already ruled out — so the page substitutes less well.
+hard problems much of what is held never gets written -- which approach was
+picked, what was already ruled out -- so the page substitutes less well.
 
-Measured as protection = (accuracy drop, direct) − (accuracy drop, CoT).
+Measured as protection = (accuracy drop, direct) - (accuracy drop, CoT).
 
 I pre-registered four outcomes that would count against this, including the
 control damaging accuracy as much as the real ablation, and flagged floor
@@ -40,12 +40,12 @@ the prompt. The exclusion rule requires a clean forward pass alongside the
 ablated one at every step, roughly doubling compute.
 
 **Control.** Ten *random vocabulary directions* rather than random noise, same
-layers, same k, same seed — so the only difference is whether the directions
+layers, same k, same seed -- so the only difference is whether the directions
 are the active ones.
 
 **Choosing the layer band.** The paper's bands are for a model with 88+
 layers; Qwen3-4B has 36. Rather than picking a band by which one damaged math
-accuracy most — which would largely guarantee the result — I calibrated on
+accuracy most -- which would largely guarantee the result -- I calibrated on
 wikitext, with no math involved, using the paper's own measure of ablation
 strength (top-1 agreement with the clean model on ordinary text).
 
@@ -65,13 +65,13 @@ Full settings and reproduction steps in `README.md`.
 Before running anything I verified the hooks: the forward pass is bit-exact
 reproducible, the projection is actually removed (residual 1.9e-05, bf16
 rounding), and the modified tensor is consumed by later layers (logits move by
-3.2). That last check matters — a hook whose return value is silently ignored
+3.2). That last check matters -- a hook whose return value is silently ignored
 produces a clean-looking experiment that measures nothing.
 
 ## 4. Results
 
-**Calibration (wikitext, no math involved).** Selectivity — how much more
-J-space ablation degrades top-1 agreement than the random control — rises
+**Calibration (wikitext, no math involved).** Selectivity - how much more
+J-space ablation degrades top-1 agreement than the random control - rises
 sharply toward the end of the model:
 
 | band | J-space agreement | random | ratio |
@@ -82,108 +82,135 @@ sharply toward the end of the model:
 
 ![main effect](figures/fig1_main_effect.png)
 
-**Main result — chain of thought, band L29-34** (Wilson 95% CI, n=100):
+**Main result, band L29-34** (n=100, Wilson 95% CI, 512-token budget):
 
-| dataset | clean | J-space | random |
-|---|---|---|---|
-| GSM8K | 0.920 [.850,.959] | **0.410** [.319,.508] | 0.940 [.875,.972] |
-| MATH-500 | 0.550 [.452,.644] | **0.100** [.055,.174] | 0.550 [.452,.644] |
+| dataset | prompt | clean | J-space | random |
+|---|---|---|---|---|
+| GSM8K | CoT | 0.920 | **0.410** [.319,.508] | 0.940 |
+| GSM8K | direct | 0.920 | **0.730** [.636,.807] | 0.910 |
+| MATH-500 | CoT | 0.550 | **0.100** [.055,.174] | 0.550 |
+| MATH-500 | direct | 0.570 | **0.310** [.228,.406] | 0.610 |
 
-J-space ablation cuts GSM8K accuracy by more than half and MATH-500 by a
-factor of five. The random control, at the same layers with the same k, does
-nothing at all — both control cells sit inside the clean confidence interval.
+The random control never moves accuracy: all four control cells sit inside the
+clean confidence interval. J-space ablation at the same layers with the same k
+cuts accuracy by half or more.
 
 ![band comparison](figures/fig2_band_comparison.png)
 
-**The same ablation at a weaker band does nothing:**
+**Location matters, magnitude does not.** At L24-31 the same procedure leaves
+GSM8K CoT untouched at 0.920, with a mean KL of 0.426 against 0.420 at L29-34.
+Nearly identical perturbation size, completely different behavioural effect.
 
-| GSM8K CoT | mean KL | accuracy |
-|---|---|---|
-| L24-31 | 0.426 | 0.920 |
-| L29-34 | 0.420 | **0.410** |
+**What the ablation actually breaks.** Decomposing accuracy into whether the
+model produced an answer at all, and whether that answer was right:
 
-Nearly identical perturbation magnitude, completely different behavioural
-effect. Under ablation the model also generates longer without converging
-(267 -> 374 tokens on GSM8K, 398 -> 487 on MATH-500).
+| cell (L29-34) | accuracy | produced an answer | accuracy given an answer |
+|---|---|---|---|
+| MATH-500 CoT clean | 0.550 | 58% | 0.897 |
+| MATH-500 CoT J-space | 0.100 | 10% | **0.900** |
+| GSM8K CoT clean | 0.920 | 99% | 0.929 |
+| GSM8K CoT J-space | 0.410 | 46% | 0.848 |
 
-**The direct condition does not exist on this model.** Instructed to "give
-only the final answer", Qwen3-4B reasons anyway. With a workable token budget
-(512), the direct prompt scores exactly the same as chain of thought:
+On MATH-500 the accuracy of finished responses is unchanged. The entire drop
+comes from the model failing to produce an answer within the token budget.
+GSM8K shows the same pattern plus a smaller genuine degradation (0.929 to
+0.848). Ablated runs also get longer without converging: 267 to 374 tokens on
+GSM8K, 398 to 487 on MATH-500, with truncation rising from 1% to 55%.
 
-| GSM8K, band L24-31 | clean acc | J-space acc | drop | mean tokens |
-|---|---|---|---|---|
-| direct prompt | 0.920 | 0.860 | 0.060 | 122 |
-| CoT prompt | 0.920 | 0.920 | 0.000 | 267 |
+**H1: chain of thought was more vulnerable, not less.**
 
-So the manipulation is not scratchpad on/off but long reasoning vs short
-reasoning. On MATH-500 the same comparison gives a drop of 0.000 vs 0.020.
+| dataset (L29-34) | drop, direct | drop, CoT | protection |
+|---|---|---|---|
+| GSM8K | 0.190 | 0.510 | **-0.320** |
+| MATH-500 | 0.260 | 0.450 | **-0.190** |
 
-My first run used a 48-token cap for the direct condition on the assumption
-the model would comply. 98% of GSM8K direct responses hit it mid-sentence, and
-the resulting 7% accuracy was truncation, not inability. One response was even
-scored correct because the fallback parser found an intermediate value in cut
-off arithmetic. I found this by recomputing parse and truncation rates from
-stored responses rather than trusting the first accuracy table.
+Chain of thought also produces roughly twice as many tokens, so it undergoes
+roughly twice as many ablation events. Normalising damage by generated tokens
+removes almost all of the difference: 0.111 vs 0.136 per 100 tokens on GSM8K
+(-0.025) and 0.077 vs 0.092 on MATH-500 (-0.015).
 
-[PENDING: direct at 512 tokens, band L29-34 — protection at the band where
-the effect actually appears]
+**The direct condition is not direct.** Instructed to give only the final
+answer, Qwen3-4B reasons anyway, using 120 tokens against 267 for the explicit
+chain-of-thought prompt, and scoring identically when clean (0.920 both). The
+manipulation is therefore short reasoning against long reasoning, not
+scratchpad on against off.
+
+My first run capped the direct condition at 48 tokens, assuming compliance.
+98% of GSM8K direct responses hit that cap mid-sentence and the resulting 7%
+accuracy was truncation, not inability. One was scored correct because the
+fallback parser found an intermediate value in cut-off arithmetic. I found
+this by recomputing parse and truncation rates from stored responses instead
+of trusting the first accuracy table.
 
 **AIME is unusable.** At a 2048-token budget, clean accuracy is 2/30 and
-50-77% of responses still hit the cap without producing an answer. The zeros
-reflect truncation and difficulty together and carry no signal about the
-internal-external trade-off.
+50-77% of responses still hit the cap. The zeros confound difficulty with
+truncation.
+
+[PENDING: CoT at a 2048-token budget, band L29-34, to test whether the effect
+survives a larger budget or is an interaction with the cap.]
 
 ## 5. Analysis
 
-**H1 is largely disconfirmed in the form I stated it, for a reason I did not
-anticipate.** I predicted ablation would hurt direct answering more than chain
-of thought. It cannot be tested that way here, because Qwen3-4B will not
-answer without reasoning. What I can compare is short reasoning against long
-reasoning, and there the difference is small: at L24-31, protection is +0.060
-on GSM8K and +0.020 on MATH-500, both in the predicted direction but weak. The
-band L29-34 numbers will settle whether that holds where the effect is large.
-
-**H2 is untestable.** It needed a difficulty gradient, and AIME produced no
-usable data at any token budget.
-
-**What did replicate is the paper's central dissociation.** J-space ablation
-destroys mathematical reasoning while a matched random ablation leaves it
-untouched. This is the result the paper reports on a much larger model, and it
-holds on a 4B open-weight model using only a logit-lens approximation of the
-J-lens.
+**The paper's core dissociation replicates.** J-space ablation severely
+impairs mathematical reasoning while a matched random ablation at the same
+layers leaves it untouched. This holds on a 4B open-weight model using only a
+logit-lens approximation of the J-lens.
 
 **The strongest evidence that the ablation is targeted is the layer
-comparison.** At L24-31 and L29-34 the perturbation size is essentially the
-same (KL 0.426 vs 0.420) and the behavioural outcome is completely different
+comparison.** L24-31 and L29-34 perturb the output distribution by essentially
+the same amount (KL 0.426 vs 0.420) and produce completely different outcomes
 (0.920 vs 0.410). Magnitude of disturbance does not predict damage; location
-does. That is difficult to explain as generic degradation.
+does. That is hard to explain as generic degradation.
 
-It also validates the calibration choice. I picked bands by top-1 agreement on
-wikitext rather than by which band hurt math accuracy most, precisely to avoid
-selecting for the result I wanted. Selectivity rose monotonically toward late
-layers, which is independently what the paper predicts: the logit lens agrees
-closely with the J-lens in late layers and diverges earlier. My approximation
-gets sharper exactly where the paper says it should.
+It also vindicates the calibration procedure. I chose bands by top-1 agreement
+on wikitext rather than by which band hurt math accuracy most, specifically to
+avoid selecting for the result I wanted. Selectivity rose monotonically toward
+late layers, which is independently what the paper predicts: the logit lens
+agrees closely with the J-lens in late layers and diverges earlier.
 
-**Where I was wrong along the way.** With only the L24-31 data I concluded
-Qwen3-4B was surprisingly robust and that the small per-item churn was greedy
-decoding instability. Both conclusions were artifacts of a band too weak to
-show the effect. The lesson is that a null result under one ablation strength
-says nothing until you have shown the ablation can do anything at all.
+**The failure mode is non-termination, and this narrows the claim.** I would
+have written that ablation destroys reasoning. The decomposition says
+otherwise: on MATH-500, responses that finish are just as accurate as clean
+ones (0.900 vs 0.897). What breaks is the model's ability to stop. Two
+readings remain open. Either losing the thread is what internal-reasoning
+collapse looks like behaviourally, or a substantial part of the effect is an
+interaction with the token budget. The 2048-token run above is designed to
+separate them, and I would not claim the stronger version until it does.
+
+**H1 is disconfirmed, then dissolves.** I predicted chain of thought would
+protect against ablation. Raw protection is negative on both datasets. But I
+pre-registered the reason this could happen: ablation fires at every generated
+position, and chain of thought generates far more positions, so it absorbs far
+more interference. Adjusting for exposure shrinks -0.320 to -0.025 and -0.190
+to -0.015. The honest conclusion is that per ablated token there is no
+detectable protection in either direction, and that my design could not
+separate scratchpad use from ablation exposure.
+
+**H2 was untestable.** It required a difficulty gradient and AIME produced no
+usable data at any budget.
+
+**Where I was wrong along the way.** With only L24-31 I concluded the model
+was robust and that small per-item churn was greedy-decoding instability. Both
+were artifacts of a band too weak to show any effect. A null under one
+ablation strength means nothing until the ablation has been shown capable of
+doing something.
 
 **Remaining weaknesses.** The control is not norm-matched: J-space directions
-align with the residual stream by construction, so they remove more of it, and
+align with the residual stream by construction and so remove more of it, and
 part of the KL gap follows from magnitude rather than selectivity. The layer
-comparison above partly answers this, since matched KL produced opposite
-outcomes, but a norm-matched control would settle it. Problems are the first
-N of each split rather than a random sample. Only the last 1500 characters of
-each response are stored.
+comparison partly answers this, since matched KL produced opposite outcomes,
+but a norm-matched control would settle it. The answer parser falls back to
+the last number in the text when no boxed answer is present, which gives
+truncated responses a free guess and, since ablated responses truncate more
+often, biases measured damage downward. Problems are the first N of each split
+rather than a random sample, and only the last 1500 characters of each
+response are stored.
 
-**What I would test next.** (1) A norm-matched control. (2) The paper's full
-task battery: classification and one-step recall should survive while
-multi-hop reasoning collapses — if ablation breaks everything equally on a 4B
-model, the reasoning-specific interpretation weakens. (3) Whether chain of
+**What I would test next.** A norm-matched control. The paper's full task
+battery, where classification and one-step recall should survive while
+multi-hop reasoning collapses; if ablation broke everything equally on a 4B
+model the reasoning-specific reading would weaken. And whether chain of
 thought is re-read or merely shielded: the exclusion rule protects a token
-only at the position it is emitted, so a value the model still held internally
-would be ablated later. Editing an intermediate result in the context and
-seeing whether the final answer follows the edit would decide it.
+only at the position it is emitted, so a value still held internally would be
+ablated later. Editing an intermediate result in the context and seeing
+whether the final answer follows the edit would decide it.
