@@ -29,8 +29,10 @@ effects on AIME as a likely reason H2 might be untestable.
 ## 2. Experiment design
 
 Three factors: dataset (GSM8K, MATH-500, AIME), prompting (direct, chain of
-thought), ablation (clean, J-space, random control). 18 cells, ~1,380
-generations.
+thought), ablation (clean, J-space, random control). 18 cells at each of two layer bands, plus reruns at larger token budgets:
+roughly 4,000 generations in total, each ablated one costing two forward
+passes (the exclusion rule needs the clean model's predictions at every
+position).
 
 **Ablation.** At each generated position, across a layer band, score every
 vocabulary direction against the residual stream, take the top k=10 excluding
@@ -202,9 +204,10 @@ accurate: 0.975 against 0.929 on GSM8K, and 0.833 against 0.809 on MATH-500.
 
 ## 5. Analysis
 
-**The paper's core dissociation replicates.** J-space ablation severely
-impairs mathematical reasoning while a matched random ablation at the same
-layers leaves it untouched. This holds on a 4B open-weight model using only a
+**The paper's core dissociation replicates.** J-space ablation collapses chain-of-thought
+performance while a random-direction ablation at the same layers, with the
+same k, leaves it untouched. The mechanism is non-termination rather than
+degraded arithmetic (below). This holds on a 4B open-weight model using only a
 logit-lens approximation of the J-lens.
 
 **Does location matter more than magnitude? Suggestive, not

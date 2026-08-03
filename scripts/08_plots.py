@@ -38,10 +38,10 @@ for ax, ds, title in zip(axes, ["gsm8k", "math500"],
         errs[1].append((d["hi"]-d["acc"]) if d else 0)
     ax.bar(LBL, vals, color=COL, yerr=errs, capsize=4)
     for i, v in enumerate(vals):
-        ax.text(i, v + 0.04, f"{v:.2f}", ha="center", fontsize=10)
-    ax.set_ylim(0, 1.05); ax.set_ylabel("accuracy"); ax.set_title(title, fontsize=11)
+        ax.text(i, min(v + errs[1][i] + 0.03, 1.10), f"{v:.2f}", ha="center", fontsize=10)
+    ax.set_ylim(0, 1.18); ax.set_ylabel("accuracy"); ax.set_title(title, fontsize=11)
     ax.grid(axis="y", alpha=0.3)
-fig.suptitle("J-space ablation destroys reasoning; a matched random ablation does not",
+fig.suptitle("J-space ablation collapses chain of thought; a random-direction\nablation at the same layers does not",
              fontsize=12)
 fig.tight_layout()
 fig.savefig("figures/fig1_main_effect.png", dpi=160)
@@ -57,7 +57,7 @@ a1.bar([f"{b}" for b in bands], kls, color="#55A868", width=0.5)
 for i, v in enumerate(kls):
     a1.text(i, v + 0.01, f"{v:.3f}", ha="center", fontsize=10)
 a1.set_ylabel("mean KL (clean vs ablated)")
-a1.set_title("Perturbation size is the same", fontsize=11)
+a1.set_title("Mean KL is similar (but KL is confounded\nwith length, see report)", fontsize=9)
 a1.set_ylim(0, max(kls)*1.35); a1.grid(axis="y", alpha=0.3)
 
 w = 0.26
@@ -66,9 +66,9 @@ for j, c in enumerate(COND):
     a2.bar([i + (j-1)*w for i in x], vs, width=w, color=COL[j],
            label=LBL[j].replace("\n", " "))
 a2.set_xticks(list(x)); a2.set_xticklabels(bands)
-a2.set_ylabel("accuracy"); a2.set_ylim(0, 1.05)
+a2.set_ylabel("accuracy"); a2.set_ylim(0, 1.30)
 a2.set_title("The behavioural effect is not", fontsize=11)
-a2.legend(fontsize=8); a2.grid(axis="y", alpha=0.3)
+a2.legend(fontsize=8, loc="upper left"); a2.grid(axis="y", alpha=0.3)
 fig.suptitle("GSM8K chain of thought: location of the ablation matters, magnitude does not",
              fontsize=12)
 fig.tight_layout()
