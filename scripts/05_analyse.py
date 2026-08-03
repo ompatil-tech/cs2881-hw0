@@ -12,6 +12,7 @@ def wilson(k, n, z=1.96):
 
 cells = {}
 for f in sorted(glob.glob(f"results/*_{BAND}.jsonl")):
+    if "cap" in os.path.basename(f): continue   # cap reruns handled by 07
     rows = []
     for line in open(f):
         try: rows.append(json.loads(line))

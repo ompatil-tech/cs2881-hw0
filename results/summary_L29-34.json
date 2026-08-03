@@ -31,7 +31,7 @@
         0.9722142547333433
       ],
       "parse": 1.0,
-      "kl": 0.013016597904497565,
+      "kl": 0.013016597904497568,
       "tok": 268.34
     },
     "gsm8k|direct|clean": {
@@ -53,7 +53,7 @@
         0.13749671006529757
       ],
       "parse": 1.0,
-      "kl": 0.7916982519332479,
+      "kl": 0.7916982519332478,
       "tok": 47.17
     },
     "gsm8k|direct|random": {
@@ -64,7 +64,7 @@
         0.16226374696643667
       ],
       "parse": 1.0,
-      "kl": 0.018253585121252323,
+      "kl": 0.01825358512125233,
       "tok": 47.71
     },
     "math500|cot|clean": {
@@ -86,7 +86,7 @@
         0.1743673043676654
       ],
       "parse": 1.0,
-      "kl": 0.2218296337621756,
+      "kl": 0.22182963376217557,
       "tok": 487.05
     },
     "math500|cot|random": {
@@ -97,7 +97,7 @@
         0.6438562489359654
       ],
       "parse": 1.0,
-      "kl": 0.019638394794931253,
+      "kl": 0.01963839479493125,
       "tok": 399.99
     },
     "math500|direct|clean": {
@@ -119,7 +119,7 @@
         0.20980521894809878
       ],
       "parse": 1.0,
-      "kl": 0.5944610016939751,
+      "kl": 0.5944610016939749,
       "tok": 44.48
     },
     "math500|direct|random": {
@@ -155,5 +155,6 @@
       "drop_cot": 0.0,
       "protection": 0.01999999999999999
     }
-  }
+  },
+  "_note": "Direct-condition cells here come from the retracted 48-token run and are NOT the numbers used in the report. The report's direct results use the cap512 reruns, summarised by scripts/07_rerun_summary.py and scripts/10_h1_analysis.py. The protection rows in this file are therefore stale; the report's H1 table supersedes them."
 }

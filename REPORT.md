@@ -43,11 +43,44 @@ ablated one at every step, roughly doubling compute.
 layers, same k, same seed -- so the only difference is whether the directions
 are the active ones.
 
-**Choosing the layer band.** The paper's bands are for a model with 88+
-layers; Qwen3-4B has 36. Rather than picking a band by which one damaged math
-accuracy most -- which would largely guarantee the result -- I calibrated on
-wikitext, with no math involved, using the paper's own measure of ablation
-strength (top-1 agreement with the clean model on ordinary text).
+**Choosing the layer band, and how that choice went wrong.** The paper's
+bands are for a model with 88+ layers; Qwen3-4B has 36, so they do not
+transfer. I wanted to avoid choosing a band by which one damaged math accuracy
+most, since that would largely guarantee the result. So I pre-registered a
+rule: sweep candidate bands on wikitext, with no math involved, measure top-1
+agreement with the clean model, and take the three bands closest to the
+paper's reported strengths of 0.87, 0.75 and 0.65.
+
+That rule failed, and I did not follow it. No band in either sweep reached
+0.87. The second sweep returned the same band (L24-27) for both the 0.87 and
+0.75 targets because nothing was close to either. The bands the rule did
+select sat mid-network, where the paper states the logit lens is a poor proxy
+for the J-lens, so they were the wrong bands for a logit-lens implementation.
+
+I therefore switched criterion after seeing the calibration output, and chose
+bands by selectivity instead: how much more J-space ablation degraded top-1
+agreement than the random control at the same band. That is still measured on
+wikitext and still involves no math data, so it does not select for my
+hypothesis. But it is a post-hoc substitution and I am flagging it as one. The
+committed `results/calibration.json` and `results/calibration_late.json`
+contain `picks` blocks naming bands I did not use; this paragraph is the
+explanation.
+
+Two consequences worth stating. L29-34 sits at 0.515 agreement, which is a
+stronger perturbation than the heaviest setting the paper characterises
+(0.65), so my main condition is outside the range they describe. And the
+calibration table in section 4 is stitched from two sweeps: L17-26 and L24-31
+come from the first, L29-34 from the second. The band list in
+`02_calibrate_bands.py` was overwritten between the two runs, so the script as
+committed reproduces only the second sweep. Both output files are in the
+repository.
+
+**How much the exclusion rule matters.** A later sweep over k at L24-31
+without the exclusion rule gives 0.435 agreement at k=10, against 0.635 with
+it. Skipping the ten directions the clean model was about to emit is therefore
+doing a large amount of work: it protects the model's immediate output far
+more than the k=10 ablation itself removes. Reported in
+`results/calibration_k.json`.
 
 **Thinking mode.** Qwen3-4B defaults to thinking ON. Left alone, the model
 would reason inside a `<think>` block in the "direct" condition and the central

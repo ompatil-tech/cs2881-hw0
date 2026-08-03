@@ -31,7 +31,7 @@
         0.113517091390478
       ],
       "parse": 1.0,
-      "kl": 0.011981829491010757,
+      "kl": 0.01198182949101076,
       "tok": 512.0
     },
     "aime|direct|clean": {
@@ -64,7 +64,7 @@
         0.113517091390478
       ],
       "parse": 0.8,
-      "kl": 0.006864512126178862,
+      "kl": 0.006864512126178861,
       "tok": 48.0
     },
     "gsm8k|cot|clean": {
@@ -86,7 +86,7 @@
         0.9589070305141891
       ],
       "parse": 1.0,
-      "kl": 0.42559680927702415,
+      "kl": 0.42559680927702437,
       "tok": 255.83
     },
     "gsm8k|cot|random": {
@@ -97,7 +97,7 @@
         0.9589070305141891
       ],
       "parse": 1.0,
-      "kl": 0.01080495745875816,
+      "kl": 0.010804957458758162,
       "tok": 271.74
     },
     "gsm8k|direct|clean": {
@@ -119,7 +119,7 @@
         0.13749671006529757
       ],
       "parse": 0.98,
-      "kl": 0.5397494769716762,
+      "kl": 0.5397494769716763,
       "tok": 46.55
     },
     "gsm8k|direct|random": {
@@ -130,7 +130,7 @@
         0.14998266879403072
       ],
       "parse": 1.0,
-      "kl": 0.016823024606205318,
+      "kl": 0.01682302460620531,
       "tok": 47.43
     },
     "math500|cot|clean": {
@@ -163,7 +163,7 @@
         0.6057816990761385
       ],
       "parse": 1.0,
-      "kl": 0.010581739355181127,
+      "kl": 0.01058173935518113,
       "tok": 398.14
     },
     "math500|direct|clean": {
@@ -185,7 +185,7 @@
         0.24420444558894414
       ],
       "parse": 0.96,
-      "kl": 0.3213238668352203,
+      "kl": 0.32132386683522035,
       "tok": 40.97
     },
     "math500|direct|random": {
@@ -196,7 +196,7 @@
         0.20980521894809878
       ],
       "parse": 0.95,
-      "kl": 0.009185433392198667,
+      "kl": 0.00918543339219867,
       "tok": 43.2
     }
   },
@@ -231,5 +231,6 @@
       "drop_cot": 0.0,
       "protection": 0.0
     }
-  }
+  },
+  "_note": "Direct-condition cells here come from the retracted 48-token run and are NOT the numbers used in the report. The report's direct results use the cap512 reruns, summarised by scripts/07_rerun_summary.py and scripts/10_h1_analysis.py. The protection rows in this file are therefore stale; the report's H1 table supersedes them."
 }
