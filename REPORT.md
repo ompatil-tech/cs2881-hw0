@@ -207,11 +207,30 @@ impairs mathematical reasoning while a matched random ablation at the same
 layers leaves it untouched. This holds on a 4B open-weight model using only a
 logit-lens approximation of the J-lens.
 
-**The strongest evidence that the ablation is targeted is the layer
-comparison.** L24-31 and L29-34 perturb the output distribution by essentially
-the same amount (KL 0.426 vs 0.420) and produce completely different outcomes
-(0.920 vs 0.410). Magnitude of disturbance does not predict damage; location
-does. That is hard to explain as generic degradation.
+**Does location matter more than magnitude? Suggestive, not
+established.** L24-31 and L29-34 perturb GSM8K chain of thought by
+approximately the same mean KL (0.426 vs 0.420) with completely different
+outcomes (0.920 vs 0.410). I initially read this as location mattering and
+magnitude not. Three things weaken that reading. My own wikitext calibration
+says L29-34 is the stronger perturbation (0.515 vs 0.635 agreement), which the
+KL comparison does not reflect. Mean KL is confounded with response length:
+once an ablated run locks into repetition, the clean teacher-forced reference
+predicts the same token and per-position KL falls toward zero, dragging the
+mean down over hundreds of positions - and L29-34 runs are 46% longer. And the
+two bands differ in width as well as depth, so the comparison cannot separate
+them.
+
+The cleaner version of the same argument is on MATH-500, where the confound
+runs the other way: J-space ablation measures KL 0.281 at L24-31 with accuracy
+undamaged at 0.550, and KL 0.222 at L29-34 with accuracy destroyed at 0.100.
+Lower measured perturbation, far more damage. That is harder to explain as
+generic degradation, though it inherits the same length confound in reverse.
+
+The decisive experiment would hold location fixed and match perturbation
+strength by another route. I attempted this by sweeping k at L24-31, but
+without the exclusion rule k=10 already yields 0.435 agreement, past L29-34's
+0.515, so strength cannot be raised to match from below. I could not resolve
+this within the time available and state it as unresolved.
 
 It also vindicates the calibration procedure. I chose bands by top-1 agreement
 on wikitext rather than by which band hurt math accuracy most, specifically to

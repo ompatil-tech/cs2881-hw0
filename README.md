@@ -62,7 +62,34 @@ selectivity (J-space damage relative to random damage) rises steadily toward
 the end of the network, which is where the paper says the two lenses agree
 most closely.
 
+## External links
+
+- Paper: Verbalizable Representations Form a Global Workspace in Language Models
+  (Anthropic, Transformer Circuits, July 2026) - https://transformer-circuits.pub/
+- Course: https://boazbk.github.io/mltheoryseminar/
+- Homework Zero: https://boazbk.github.io/mltheoryseminar/hw0-2026/
+- Model: https://huggingface.co/Qwen/Qwen3-4B
+- GSM8K: https://huggingface.co/datasets/openai/gsm8k
+- MATH-500: https://huggingface.co/datasets/HuggingFaceH4/MATH-500
+- AIME 2024: https://huggingface.co/datasets/HuggingFaceH4/aime_2024
+- Wikitext (calibration): https://huggingface.co/datasets/Salesforce/wikitext
+
+## Prompts
+
+Both conditions use the same chat template with `enable_thinking=False`, and
+end with the same answer-format instruction so one parser serves every cell.
+Defined in `scripts/04_run_experiment.py`:
+
+- direct: `"Give only the final answer. Do not show any working. End your
+  response with: The answer is \\boxed{...}"`
+- chain of thought: `"Think step by step, then give the final answer. End your
+  response with: The answer is \\boxed{...}"`
+
+Each is appended to the problem text as `f"{question}\n\n{INSTRUCTION}"`.
+
 ## Reproducing
+
+Environment:
 
 ```bash
 python -m venv $ENV && source $ENV/bin/activate
@@ -71,42 +98,93 @@ pip install transformers accelerate datasets numpy pandas matplotlib
 export HF_HOME=/path/to/hf_cache
 ```
 
-Then, in order:
+Validation first:
 
 ```bash
-# 1. check hooks read and write the residual stream
-python scripts/00_validate_hooks.py
+python scripts/00_validate_hooks.py      # hooks read and write the residual stream
+python scripts/01_check_thinking_mode.py # what enable_thinking does to the template
+```
 
-# 2. confirm what the chat template does with thinking mode
-python scripts/01_check_thinking_mode.py
+Calibration:
 
-# 3. calibrate layer bands on generic text (no math involved)
-sbatch slurm/calibrate.sh
+```bash
+sbatch slurm/calibrate.sh     # band sweep -> results/calibration_late.json
+sbatch slurm/calibrate_k.sh   # k sweep at L24-31 -> results/calibration_k.json
+```
 
-# 4. main grid: 3 datasets x 2 prompts x 3 ablation conditions
-sbatch --job-name=hw0_gsm8k   slurm/main_run.sh gsm8k   24 31
-sbatch --job-name=hw0_math500 slurm/main_run.sh math500 24 31
-sbatch --job-name=hw0_aime    slurm/main_run.sh aime    24 31
+Note: `results/calibration.json` came from an earlier band list that was
+overwritten in `02_calibrate_bands.py` before the second sweep. The committed
+script reproduces the second sweep only. Both output files are in the
+repository; see the band-selection section of the report.
 
-# 5. direct condition rerun with a workable token budget
-sbatch --job-name=hw0_gsm8k_dir slurm/direct_rerun.sh gsm8k
+Main grid, both bands:
+
+```bash
+for DS in gsm8k math500 aime; do
+  sbatch --job-name=hw0_${DS}     slurm/main_run.sh $DS 24 31
+  sbatch --job-name=hw0_${DS}_L29 slurm/main_run.sh $DS 29 34
+done
+```
+
+Direct condition at a workable token budget (the 48-token default in
+`main_run.sh` truncated almost every direct response; see the report):
+
+```bash
+sbatch --job-name=hw0_gsm8k_dir slurm/direct_rerun.sh gsm8k     # L24-31, cap 512
 sbatch --job-name=hw0_math_dir  slurm/direct_rerun.sh math500
+sbatch --job-name=hw0_gsm8k_d29 slurm/direct_band.sh gsm8k 29 34
+sbatch --job-name=hw0_math_d29  slurm/direct_band.sh math500 29 34
+```
 
-# 6. analysis
-BAND=L24-31 python scripts/05_analyse.py
-BAND=L24-31 python scripts/06_diagnostics.py
+Larger budget runs:
+
+```bash
+sbatch --job-name=hw0_gsm8k_big slurm/cot_bigcap.sh gsm8k jspace
+sbatch --job-name=hw0_math_big  slurm/cot_bigcap.sh math500 clean jspace
+sbatch --job-name=hw0_aime_dir  slurm/aime_rerun.sh direct 512
+sbatch --job-name=hw0_aime_cot  slurm/aime_rerun.sh cot 2048
+```
+
+## Regenerating each table and figure in the report
+
+| report artifact | command |
+|---|---|
+| Section 4 calibration table | `results/calibration.json`, `results/calibration_late.json` |
+| Section 2 exclusion-rule figures (0.435 vs 0.635) | `results/calibration_k.json` |
+| Section 4 main result table (L29-34) | `BAND=L29-34 python scripts/05_analyse.py` |
+| Section 4 truncation and boxed-answer figures | `BAND=L29-34 python scripts/06_diagnostics.py` |
+| Section 4 cap512 / cap2048 tables | `python scripts/07_rerun_summary.py` |
+| Section 4 H1 protection and exposure table | `python scripts/10_h1_analysis.py` |
+| Section 4 answer-production decomposition | `python scripts/10_h1_analysis.py` |
+| figures/fig1_main_effect.png, fig2_band_comparison.png | `python scripts/08_plots.py` |
+| report.pdf | `pandoc REPORT.md -o report.pdf --pdf-engine=xelatex -V geometry:margin=1in` |
+
+Cross-checks:
+
+```bash
+python scripts/09_validate.py     # report claims vs raw data
+python scripts/11_final_check.py  # pre-submission gate, exits nonzero on failure
 ```
 
 ## Scripts
 
 | file | what it does |
 |---|---|
-| `00_validate_hooks.py` | proves hooks read and write the residual stream; asserts the edit changes the output |
-| `01_check_thinking_mode.py` | shows what `enable_thinking` actually does to the chat template |
-| `02_calibrate_bands.py` | sweeps layer bands, measures top-1 agreement on wikitext |
-| `04_run_experiment.py` | one cell of the grid; writes JSONL incrementally and resumes |
-| `05_analyse.py` | accuracy, confidence intervals, protection, sanity checks |
-| `06_diagnostics.py` | honest parse and truncation rates recomputed from stored responses |
+| `00_validate_hooks.py` | proves a forward hook can read and write the residual stream and that the edit changes the logits |
+| `01_check_thinking_mode.py` | shows what `enable_thinking` does to the chat template |
+| `02_calibrate_bands.py` | band sweep, top-1 agreement on wikitext, with the exclusion rule |
+| `04_run_experiment.py` | one cell of the grid; incremental JSONL, resumes on restart |
+| `05_analyse.py` | accuracy, Wilson intervals, drops, sanity checks (skips cap reruns) |
+| `06_diagnostics.py` | parse and truncation rates recomputed from stored responses |
+| `07_rerun_summary.py` | summarises the cap512 and cap2048 cells, cap inferred from filename |
+| `08_plots.py` | both report figures |
+| `09_validate.py` | recomputes report claims from raw data |
+| `10_h1_analysis.py` | protection, exposure adjustment, answer-production decomposition |
+| `11_final_check.py` | pre-submission gate over deliverables, claims, git state |
+| `12_calibrate_k.py` | k sweep at L24-31 without the exclusion rule |
+
+There is no `03_*.py`: a control-norm diagnostic was written and never run, and
+is not part of the reported work.
 
 ## Output format
 
