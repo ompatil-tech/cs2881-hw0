@@ -29,6 +29,7 @@ print(f"{'dataset':8s} {'prompt':6s} {'abl':7s} {'n':>4s} {'acc':>6s} "
 print("-"*64)
 for f in sorted(glob.glob(f"results/*_{BAND}.jsonl")):
     if "cap" in os.path.basename(f): continue   # cap reruns handled by 07
+    if "_k" in os.path.basename(f): continue    # k-sweep cells handled by 13
     rows = [json.loads(l) for l in open(f)]
     if not rows: continue
     r0 = rows[0]; cap = CAP[r0["prompt"]]; n = len(rows)

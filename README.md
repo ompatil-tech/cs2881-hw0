@@ -145,6 +145,26 @@ sbatch --job-name=hw0_aime_dir  slurm/aime_rerun.sh direct 512
 sbatch --job-name=hw0_aime_cot  slurm/aime_rerun.sh cot 2048
 ```
 
+## Matched-strength experiment (report section 5)
+
+The with-exclusion k sweep at L24-31, and the behavioural cell at the k whose
+wikitext agreement matches L29-34:
+
+```bash
+for K in 14 18 24 30 40 50 60 70; do
+  python scripts/02_calibrate_bands.py --k $K --out results/calib_excl_k$K.json
+done
+python scripts/04_run_experiment.py --dataset gsm8k --prompt cot \
+  --ablation jspace --lo 24 --hi 31 --k 50 --n 100 --max_new 512 \
+  --out results/gsm8k_cot_jspace_k50_L24-31.jsonl
+python scripts/13_degeneracy.py
+```
+
+Note: the band list in `02_calibrate_bands.py` was overwritten during this
+sweep, so the committed script reproduces the k sweep, not the original band
+sweeps. `results/calibration.json` and `results/calibration_late.json` are the
+committed outputs of those earlier sweeps.
+
 ## Regenerating each table and figure in the report
 
 | report artifact | command |
@@ -158,6 +178,8 @@ sbatch --job-name=hw0_aime_cot  slurm/aime_rerun.sh cot 2048
 | Section 4 H1 protection and exposure table | `python scripts/10_h1_analysis.py` |
 | Section 4 answer-production decomposition | `python scripts/10_h1_analysis.py` |
 | figures/fig1_main_effect.png, fig2_band_comparison.png | `python scripts/08_plots.py` |
+| Section 5 matched-strength table | `results/calib_excl_k*.json` + the k=50 run above |
+| Section 4 degeneracy table | `python scripts/13_degeneracy.py` |
 | report.pdf | `pandoc REPORT.md -o report.pdf --pdf-engine=xelatex -V geometry:margin=1in` |
 
 Cross-checks:

@@ -155,6 +155,5 @@
       "drop_cot": 0.0,
       "protection": 0.01999999999999999
     }
-  },
-  "_note": "Direct-condition cells here come from the retracted 48-token run and are NOT the numbers used in the report. The report's direct results use the cap512 reruns, summarised by scripts/07_rerun_summary.py and scripts/10_h1_analysis.py. The protection rows in this file are therefore stale; the report's H1 table supersedes them."
+  }
 }

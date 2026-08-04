@@ -83,7 +83,23 @@ produces a clean-looking experiment that measures nothing.
 All control cells sit inside the clean interval. At band L24-31 the same
 procedure leaves GSM8K CoT at 0.920, unchanged.
 
-**What breaks is termination, not arithmetic.**
+**The ablated model degenerates into repetition.** Detecting responses whose
+tail is dominated by a repeated 1-3 word n-gram (`scripts/13_degeneracy.py`):
+
+| cell (CoT) | truncated | degenerate |
+|---|---|---|
+| GSM8K J-space L29-34 | 55 | **46** |
+| MATH-500 J-space L29-34 | 90 | **65** |
+| MATH-500 clean L29-34 | 43 | **0** |
+| MATH-500 random L29-34 | 40 | **0** |
+| GSM8K J-space k=50, L24-31 | 4 | **0** |
+
+Truncation alone is not the cause: the clean and random cells truncate at 43%
+and 40% with zero degenerate responses, and the k=50 cell at L24-31 is a larger
+perturbation by KL (0.539 vs 0.420) with zero. Degeneration is specific to
+late-band J-space ablation. Among responses that do finish, accuracy stays near
+clean (0.848 vs 0.929 on GSM8K), so what breaks is coherent continuation rather
+than arithmetic.
 
 | cell (L29-34) | accuracy | produced an answer | accuracy given an answer |
 |---|---|---|---|
@@ -122,7 +138,8 @@ responses at 48 tokens; 98% hit it mid-sentence and the resulting 7% accuracy
 was truncation, not inability. I found this by recomputing truncation rates
 from stored responses rather than trusting the first accuracy table.
 
-**AIME is unusable.** At 2048 tokens clean accuracy is 2/30 with 50-77% still
+**AIME is unusable, and was only run at L24-31.** No AIME cell was run at
+L29-34, the band where the ablation has a measurable effect. At 2048 tokens clean accuracy is 2/30 with 50-77% still
 truncated. It confounds difficulty with truncation and supports no conclusion.
 
 ![band comparison](figures/fig2_band_comparison.png)
@@ -160,10 +177,33 @@ agreement matched L29-34's:
 At matched strength the earlier band removes five times as many directions and
 perturbs the distribution more (KL 0.539 vs 0.420), yet accuracy falls only to
 0.820 against 0.410, with non-overlapping intervals. Perturbation magnitude
-does not predict the damage; where the ablation is applied does. This is the
-strongest evidence here that the intervention is targeted rather than generic,
-and it is not an artifact of the KL confound, since the matched cell is worse
-on both strength measures and better on accuracy.
+does not predict the damage; where the ablation is applied does. The two cells are matched on wikitext agreement
+to within measurement error (0.523 vs 0.515; binomial SE ~0.006 over 6,144
+positions) and the earlier band is the larger perturbation by KL, yet it is far
+less damaging. Two caveats. The bands still differ in width (8 layers vs 6), so
+location is not cleanly isolated. And matching total agreement does not match
+selectivity: at L24-31 k=50 a random ablation of the same size already costs
+0.375 of the 0.477 agreement lost, against 0.151 of 0.485 at L29-34 - so the
+late band is a substantially more targeted perturbation of the same total size.
+This shows the effect is location-specific rather than magnitude-driven; the
+targeted-versus-generic question is answered separately by the random control.
+
+*The failure is degenerate repetition, which cuts against the workspace
+reading.* At 0.515 agreement the ablated model disagrees with the clean one on
+nearly half of next-token predictions on ordinary text, and on 46/100 GSM8K and
+65/100 MATH-500 items the output collapses into a loop. That is the signature
+of broad degradation, not of a specific reasoning deficit - a possibility I
+flagged in `HYPOTHESIS.md`, citing the paper's note that on their smallest
+model ablation degrades coherence before producing qualitative change. Two
+things complicate the flat degradation reading: the same-size random control
+produces zero degeneracy, and a larger perturbation at L24-31 also produces
+zero. But there is also a mechanical account I cannot rule out. Inside a loop
+the clean teacher-forced reference predicts the loop's continuation, so those
+tokens are protected by the exclusion rule, while the ablation removes the
+strongest directions the model is leaning toward but not yet saying - the
+escape routes. The intervention may be structurally biased to make repetition
+absorbing. My pre-registered per-position logging of ablated directions, which
+I did not implement, is the test.
 
 *"The core dissociation replicates" is not yet earned.* At 0.515 agreement the
 ablated model disagrees with the clean one on nearly half of next-token
