@@ -150,8 +150,8 @@ mattering. But my own calibration says L29-34 is the stronger perturbation
 into repetition, so KL is a poor strength measure here. The two bands also
 differ in width. The clean test is to match strength at fixed location by
 raising k. Sweeping k at L24-31 with the exclusion rule gives 0.635 at k=10
-falling to 0.551 at k=40, approaching L29-34's 0.515 from above; the matched
-cell is in `APPENDIX.md` if it completed in time. An earlier sweep that
+falling to 0.501 at k=60, so k=50 (0.523) matches L29-34's 0.515 closely. The
+matched-strength cell is reported in `APPENDIX.md` if it completed in time. An earlier sweep that
 appeared to rule this out had omitted the exclusion rule and so measured a
 different intervention.
 

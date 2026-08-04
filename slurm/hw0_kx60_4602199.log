@@ -25,3 +25,8 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 layers=36 hidden=2560 vocab=151936
 24 chunks x 256 tokens
 clean pass done in 1s
+L24-31     n= 8  jspace=0.501  random=0.603   (53s)
+light   target 0.87 -> L24-31  jspace=0.501  random=0.603
+medium  target 0.75 -> L24-31  jspace=0.501  random=0.603
+heavy   target 0.65 -> L24-31  jspace=0.501  random=0.603
+wrote results/calib_excl_k60.json
