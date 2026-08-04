@@ -151,7 +151,8 @@ sbatch --job-name=hw0_aime_cot  slurm/aime_rerun.sh cot 2048
 |---|---|
 | Section 4 calibration table | `results/calibration.json`, `results/calibration_late.json` |
 | Section 2 exclusion-rule figures (0.435 vs 0.635) | `results/calibration_k.json` |
-| Section 4 main result table (L29-34) | `BAND=L29-34 python scripts/05_analyse.py` |
+| Section 4 main result table, CoT rows (L29-34) | `BAND=L29-34 python scripts/05_analyse.py` |
+| Section 4 direct-condition rows | `python scripts/07_rerun_summary.py` (the cap512 reruns; `05` skips `*cap*` files, so its direct rows are the retracted 48-token run) |
 | Section 4 truncation and boxed-answer figures | `BAND=L29-34 python scripts/06_diagnostics.py` |
 | Section 4 cap512 / cap2048 tables | `python scripts/07_rerun_summary.py` |
 | Section 4 H1 protection and exposure table | `python scripts/10_h1_analysis.py` |

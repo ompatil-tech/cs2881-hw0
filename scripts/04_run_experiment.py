@@ -121,18 +121,11 @@ def run_one(question, gen):
             nxt = int(abl_logits.argmax())
         else:
             _excl["ids"] = clean_logits.topk(10).indices
-            hs = [model.model.layers[li].register_forward_hook(make_hook(a.ablation, gen))
-                  for li in range(a.lo, a.hi + 1)]
-            try:
-                nxt = int(abl_logits.argmax())
-            finally:
-                pass
+            nxt = int(abl_logits.argmax())
             kls.append(float(F.kl_div(
                 F.log_softmax(abl_logits.float(), -1),
                 F.log_softmax(clean_logits.float(), -1),
                 log_target=True, reduction="sum")))
-            for h in hs:
-                h.remove()
         if nxt == EOS:
             break
         out_ids.append(nxt)
