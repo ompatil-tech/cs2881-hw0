@@ -1,6 +1,9 @@
 #!/usr/bin/env python
-"""Find k at band L24-31 that matches L29-34's wikitext top-1 agreement (0.515).
-Same measurement procedure as 02_calibrate_bands.py, sweeping k instead of band.
+"""k sweep at L24-31, WITHOUT the exclusion rule.
+
+NOTE: this is NOT the same intervention as 02_calibrate_bands.py, which
+excludes tokens in the clean model top-10. Superseded by running
+02_calibrate_bands.py --k directly; see results/calib_excl_k*.json.
 """
 import argparse, json, torch
 import torch.nn.functional as F

@@ -1,0 +1,57 @@
+{
+  "config": {
+    "model": "Qwen/Qwen3-4B",
+    "n_chunks": 24,
+    "seq_len": 256,
+    "k": 24,
+    "seed": 1234,
+    "out": "results/calib_excl_k24.json"
+  },
+  "n_layers": 36,
+  "results": {
+    "L24-31": {
+      "band": [
+        24,
+        31
+      ],
+      "n_layers": 8,
+      "jspace": 0.5768229166666666,
+      "random": 0.71435546875
+    }
+  },
+  "picks": {
+    "light": {
+      "name": "L24-31",
+      "target": 0.87,
+      "band": [
+        24,
+        31
+      ],
+      "n_layers": 8,
+      "jspace": 0.5768229166666666,
+      "random": 0.71435546875
+    },
+    "medium": {
+      "name": "L24-31",
+      "target": 0.75,
+      "band": [
+        24,
+        31
+      ],
+      "n_layers": 8,
+      "jspace": 0.5768229166666666,
+      "random": 0.71435546875
+    },
+    "heavy": {
+      "name": "L24-31",
+      "target": 0.65,
+      "band": [
+        24,
+        31
+      ],
+      "n_layers": 8,
+      "jspace": 0.5768229166666666,
+      "random": 0.71435546875
+    }
+  }
+}
