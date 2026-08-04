@@ -20,3 +20,29 @@ gobject-introspection/1.78.1-gqu2, py-setuptools/80.9.0-6cdw, meson/1.7.0-3ogg)
 The following have been reloaded with a version change:
   1) python/3.11.11-5e66 => python/3.13.5-dz6t
 
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+dataset=gsm8k source=openai/gsm8k[main/test] n=100
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   7%|▋         | 26/398 [00:00<00:01, 252.70it/s]Loading weights:  18%|█▊        | 70/398 [00:00<00:00, 355.21it/s]Loading weights:  29%|██▊       | 114/398 [00:00<00:00, 383.68it/s]Loading weights:  40%|███▉      | 158/398 [00:00<00:00, 397.24it/s]Loading weights:  51%|█████     | 202/398 [00:00<00:00, 405.73it/s]Loading weights:  62%|██████▏   | 246/398 [00:00<00:00, 409.76it/s]Loading weights:  73%|███████▎  | 289/398 [00:00<00:00, 415.80it/s]Loading weights:  83%|████████▎ | 331/398 [00:00<00:00, 415.96it/s]Loading weights:  94%|█████████▎| 373/398 [00:00<00:00, 413.06it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 402.97it/s]
+layers=36 vocab=151936 band=L24-31 k=50 max_new=512
+[1/100] 19s (18.6s/prob)
+[5/100] 115s (23.0s/prob)
+[10/100] 263s (26.3s/prob)
+[15/100] 400s (26.6s/prob)
+[20/100] 531s (26.6s/prob)
+[25/100] 630s (25.2s/prob)
+[30/100] 728s (24.3s/prob)
+[35/100] 818s (23.4s/prob)
+[40/100] 956s (23.9s/prob)
+[45/100] 1081s (24.0s/prob)
+[50/100] 1205s (24.1s/prob)
+[55/100] 1318s (24.0s/prob)
+[60/100] 1410s (23.5s/prob)
+[65/100] 1506s (23.2s/prob)
+[70/100] 1595s (22.8s/prob)
+[75/100] 1693s (22.6s/prob)
+[80/100] 1786s (22.3s/prob)
+[85/100] 1863s (21.9s/prob)
+[90/100] 1995s (22.2s/prob)
+[95/100] 2113s (22.2s/prob)
+[100/100] 2220s (22.2s/prob)
+done -> results/gsm8k_cot_jspace_k50_L24-31.jsonl

@@ -133,7 +133,7 @@ truncated. It confounds difficulty with truncation and supports no conclusion.
 while a random-direction ablation at the same layers with the same k does not,
 and the failure mode is non-termination rather than corrupted arithmetic.
 
-**What does not hold at full strength.** Three things, and I would rather name
+**What does not hold at full strength.** Two things, and I would rather name
 them than let a reader find them.
 
 *Selectivity is only partly established.* The control is not norm-matched, so
@@ -143,17 +143,27 @@ maximising the J-space-versus-random contrast, and then report that contrast
 as a finding. The math outcome was not selected for - no math data entered the
 band choice - but the control's null partly was.
 
-*Location versus magnitude is unresolved.* L24-31 and L29-34 show similar mean
-KL (0.426 vs 0.420) with opposite outcomes, which looks like location
-mattering. But my own calibration says L29-34 is the stronger perturbation
-(0.515 vs 0.635 agreement), and mean KL deflates when an ablated run locks
-into repetition, so KL is a poor strength measure here. The two bands also
-differ in width. The clean test is to match strength at fixed location by
-raising k. Sweeping k at L24-31 with the exclusion rule gives 0.635 at k=10
-falling to 0.501 at k=60, so k=50 (0.523) matches L29-34's 0.515 closely. The
-matched-strength cell is reported in `APPENDIX.md` if it completed in time. An earlier sweep that
-appeared to rule this out had omitted the exclusion rule and so measured a
-different intervention.
+*Location matters more than magnitude.* Comparing L24-31 and L29-34 at k=10
+is confounded: similar mean KL (0.426 vs 0.420) but different calibrated
+strength (0.635 vs 0.515 agreement), different band widths, and mean KL itself
+deflates when an ablated run locks into repetition. So I matched strength at
+fixed location instead, sweeping k at L24-31 with the exclusion rule until
+agreement matched L29-34's:
+
+| condition | wikitext agreement | mean KL | GSM8K CoT accuracy |
+|---|---|---|---|
+| clean | 1.000 | - | 0.920 [.850,.959] |
+| L24-31, k=10 | 0.635 | 0.426 | 0.920 [.850,.959] |
+| **L24-31, k=50** | **0.523** | **0.539** | **0.820** [.733,.883] |
+| L29-34, k=10 | 0.515 | 0.420 | 0.410 [.319,.508] |
+
+At matched strength the earlier band removes five times as many directions and
+perturbs the distribution more (KL 0.539 vs 0.420), yet accuracy falls only to
+0.820 against 0.410, with non-overlapping intervals. Perturbation magnitude
+does not predict the damage; where the ablation is applied does. This is the
+strongest evidence here that the intervention is targeted rather than generic,
+and it is not an artifact of the KL confound, since the matched cell is worse
+on both strength measures and better on accuracy.
 
 *"The core dissociation replicates" is not yet earned.* At 0.515 agreement the
 ablated model disagrees with the clean one on nearly half of next-token
