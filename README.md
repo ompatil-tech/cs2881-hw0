@@ -110,8 +110,7 @@ sbatch slurm/calibrate_k.sh   # k sweep at L24-31 -> results/calibration_k.json
 ```
 
 Note: `results/calibration.json` came from an earlier band list that was
-overwritten in `02_calibrate_bands.py` before the second sweep. The committed
-script reproduces the second sweep only. Both output files are in the
+overwritten in `02_calibrate_bands.py` before the second sweep. The committed script takes a --bands argument, so both sweeps are reproducible: sweep 1 with --bands 22-25,19-24,20-27,17-26,18-29,21-30,16-31,24-31,15-28,14-33,12-35,10-35 and sweep 2 with --bands 26-29,28-31,30-33,32-35,26-31,28-33,24-27,25-30,27-32,29-34,24-31,26-35. Both output files are in the
 repository; see the band-selection section of the report.
 
 Main grid, both bands:
@@ -119,7 +118,7 @@ Main grid, both bands:
 ```bash
 for DS in gsm8k math500 aime; do
   sbatch --job-name=hw0_${DS}     slurm/main_run.sh $DS 24 31
-  sbatch --job-name=hw0_${DS}_L29 slurm/main_run.sh $DS 29 34
+  sbatch --job-name=hw0_${DS}_L29 slurm/main_run.sh $DS 29 34   # AIME: L24-31 only
 done
 ```
 
