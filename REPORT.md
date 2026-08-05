@@ -66,8 +66,7 @@ reruns. Settings, prompts and reproduction commands in `README.md`.
 
 Before spending compute I verified the hooks: the projection is removed
 (residual 1.9e-05, bf16 rounding) and the modified tensor is consumed by later
-layers (logits move by 3.2). A hook whose return value is silently ignored
-produces a clean-looking experiment that measures nothing.
+layers (logits move by 3.2). If a hook's return value is quietly ignored you get an experiment that looks fine and measures nothing.
 
 ## 4. Experimental results
 
@@ -96,8 +95,7 @@ tail is dominated by a repeated 1-3 word n-gram (`scripts/13_degeneracy.py`):
 
 Truncation on its own does not explain this. the clean and random cells truncate at 43%
 and 40% with zero degenerate responses, and the k=50 cell at L24-31 is a larger
-perturbation by KL (0.539 vs 0.420) with zero. Degeneration is specific to
-late-band J-space ablation. Among responses that do finish, accuracy stays near
+perturbation by KL (0.539 vs 0.420) with zero. Whatever causes the loops looks specific to the late band. Among responses that do finish, accuracy stays near
 clean (0.848 vs 0.929 on GSM8K), so what breaks is coherent continuation rather
 than arithmetic.
 
@@ -125,13 +123,11 @@ the MATH-500 comparison is 0.760 vs 0.130.
 
 CoT generates ~2x the tokens and so absorbs ~2x the ablation events.
 Normalising by generated tokens moves the ratio from 2.68x to 1.23x on GSM8K
-and 1.73x to 1.19x on MATH-500 - reduced, not eliminated, and the normaliser
-is itself post-treatment.
+and 1.73x to 1.19x on MATH-500 - That shrinks the gap but does not close it, and the thing I am dividing by is itself changed by the ablation.
 
 **The direct condition is not direct.** Told to give only the final answer,
 Qwen3-4B reasons anyway: 120 tokens against 267 for the CoT prompt, and
-identical clean accuracy (0.920). The manipulation is short reasoning against
-long reasoning, not scratchpad on against off. My first run capped direct
+identical clean accuracy (0.920). So what I actually varied was how much reasoning it wrote, not whether it reasoned at all. My first run capped direct
 responses at 48 tokens; 98% hit it mid-sentence and the resulting 7% accuracy
 was truncation, not inability. I found this by recomputing truncation rates
 from stored responses rather than trusting the first accuracy table.
@@ -174,8 +170,7 @@ agreement matched L29-34's:
 
 At matched strength the earlier band removes five times as many directions and
 perturbs the distribution more (KL 0.539 vs 0.420), yet accuracy falls only to
-0.820 against 0.410, with non-overlapping intervals. Perturbation magnitude
-does not predict the damage; where the ablation is applied does. The two cells are matched on wikitext agreement
+0.820 against 0.410, with non-overlapping intervals. So the size of the perturbation is not what predicts the damage. Where you apply it is. The two cells are matched on wikitext agreement
 to within measurement error (0.523 vs 0.515; binomial SE ~0.006 over 6,144
 positions) and the earlier band is the larger perturbation by KL, yet it is far
 less damaging. Two caveats. The bands still differ in width (8 layers vs 6), so
@@ -217,8 +212,7 @@ flat-to-opposite, and AIME contributed nothing.
 
 **Where I was wrong.** With only L24-31 I concluded the model was robust and
 that per-item churn was greedy-decoding noise. Both were artifacts of a band
-too weak to show any effect. A null under one ablation strength means nothing
-until the ablation has been shown capable of doing something.
+too weak to show any effect. A null at one ablation strength tells you nothing until you have shown the ablation can do anything at all.
 
 **Other limitations.** Generation is not reproducible across GPU types: the
 clean runs at the two bands are the identical computation and returned 0.53
