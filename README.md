@@ -156,9 +156,10 @@ python scripts/04_run_experiment.py --dataset gsm8k --prompt cot \
 python scripts/13_degeneracy.py
 ```
 
-Note: the band list in `02_calibrate_bands.py` was overwritten during this
-sweep, so the committed script reproduces the k sweep, not the original band
-sweeps. `results/calibration.json` and `results/calibration_late.json` are the
+Note: `02_calibrate_bands.py` reproduces the k sweep with `--k` and the band
+sweeps with `--bands` (lists above). Section 4's L24-31 row uses the sweep-1
+value; sweep 2 also contains L24-31 and may differ slightly given the cross-GPU
+noise floor. `results/calibration.json` and `results/calibration_late.json` are the
 committed outputs of those earlier sweeps.
 
 ## Regenerating each table and figure in the report

@@ -109,7 +109,7 @@ cuts accuracy by half or more.
 
 ![band comparison](figures/fig2_band_comparison.png)
 
-**Location matters, magnitude does not.** At L24-31 the same procedure leaves
+**Location matters, magnitude does not** (heavily qualified in report section 5; the specific-magnitude component is 3.3x larger at L29-34). At L24-31 the same procedure leaves
 GSM8K CoT untouched at 0.920, with a mean KL of 0.426 against 0.420 at L29-34.
 Nearly identical perturbation size, completely different behavioural effect.
 
