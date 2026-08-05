@@ -230,3 +230,63 @@ distributions, and the tail of the response.
 - Thinking mode is off, which lowers absolute accuracy relative to Qwen3-4B's
   published numbers. Deliberate: with it on, the direct condition would not be
   direct.
+
+## Notes for re-execution
+
+**Results filename convention.** The analysis scripts depend on this; a
+different --out will make them report MISSING with no explanation.
+
+```
+{dataset}_{prompt}_{ablation}[_cap{N}][_k{K}]_L{lo}-{hi}.jsonl
+```
+
+Scripts 08, 09, 10 and 13 construct these paths literally. Scripts 05, 06 and
+07 glob on the band suffix and on the substrings "cap" and "_k".
+
+**The validators check the committed results, not a rebuild.**
+09_validate.py asserts to a tolerance of 0.001-0.002 and 11_final_check.py to
+0.0005. Generation is not reproducible across GPU types (see report section 5:
+the same computation returned 0.53 and 0.55 on MATH-500 CoT), so a re-run on
+different hardware lands near the committed numbers but not on them, and these
+gates will report MISMATCH. That is the documented noise floor, not a failure.
+
+**Without slurm.** The slurm/*.sh wrappers are thin sbatch shells around the
+same python invocations. Equivalent for the main grid:
+
+```bash
+for DS in gsm8k math500; do
+  for PR in direct cot; do
+    for AB in clean jspace random; do
+      python scripts/04_run_experiment.py --dataset $DS --prompt $PR \
+        --ablation $AB --lo 29 --hi 34 --n 100 \
+        --out results/${DS}_${PR}_${AB}_L29-34.jsonl
+    done
+  done
+done
+```
+
+Swap --lo 24 --hi 31 for the other band, add --max_new 512 for the direct
+reruns and --max_new 2048 for the large-budget runs, and use --n 30 for AIME
+(L24-31 only).
+
+**Calibration sweep 1** (sweep 2 is what slurm/calibrate.sh runs by default):
+
+```bash
+python scripts/02_calibrate_bands.py \
+  --bands 22-25,19-24,20-27,17-26,18-29,21-30,16-31,24-31,15-28,14-33,12-35,10-35 \
+  --out results/calibration.json
+```
+
+**Repository layout.** scripts/ analysis and experiment code, slurm/ job
+wrappers and job logs, results/ raw JSONL and calibration JSON, figures/
+report figures, logs/ setup validation output (including
+01_thinking_mode.txt, cited in report section 2).
+
+**Compute.** Roughly 35-40 GPU-hours in total on a single A40-class GPU, most
+of it in the main grid and the large-budget reruns. Ablated generation costs
+two forward passes per token because the exclusion rule needs the clean
+model's predictions at every position.
+
+**Noise floor** (report section 5) comes from comparing
+results/math500_cot_clean_L24-31.jsonl against
+results/math500_cot_clean_L29-34.jsonl - the same computation at two bands.

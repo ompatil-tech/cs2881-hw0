@@ -1,0 +1,8 @@
+# versions used for the committed results
+torch==2.5.1+cu121   # --index-url https://download.pytorch.org/whl/cu121
+transformers==5.14.1
+datasets==5.0.0
+accelerate
+numpy
+pandas
+matplotlib
