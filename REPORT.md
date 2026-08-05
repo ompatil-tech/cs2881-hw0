@@ -109,8 +109,7 @@ than arithmetic.
 | GSM8K CoT J-space | 0.410 | 46% | 0.848 (39/46) |
 
 Ablated runs lengthen (267->374 tokens on GSM8K, 398->487 on MATH-500) and
-truncate (1%->55%). The conditional accuracies rest on 10 and 46 responses and
-their intervals overlap the clean ones; they are suggestive, not decisive.
+truncate (1%->55%). These conditional accuracies come from just 10 and 46 responses and their intervals overlap the clean ones, so I would not lean on them.
 
 **A larger budget does not rescue it.** At 2048 tokens the ablated model
 consumes 1316 and 1829 tokens and stays at 0.400 and 0.130, while the clean
@@ -147,7 +146,7 @@ truncated. It confounds difficulty with truncation and supports no conclusion.
 
 **What holds.** J-space ablation collapses chain-of-thought math accuracy
 while a random-direction ablation at the same layers with the same k does not,
-and the failure mode is non-termination rather than corrupted arithmetic.
+and what breaks is coherent continuation, not arithmetic.
 
 **What does not hold at full strength.** Two things, and I would rather name
 them than let a reader find them.
