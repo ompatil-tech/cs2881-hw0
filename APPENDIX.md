@@ -187,3 +187,28 @@ previously in this file. This appendix carries process narrative, calibration
 data and errors only. Where an earlier draft here stated the core dissociation
 "replicates" or the location-versus-magnitude question was "unresolved", the
 report's wording is the current position.
+
+## Detail relocated from the report
+
+**Figure 2 (band comparison).** Removed from the report for length; the
+matched-strength table in report section 5 makes the same comparison more
+rigorously, since it holds strength fixed rather than relying on mean KL.
+The figure remains at `figures/fig2_band_comparison.png`.
+
+**The 48-token cap.** The first run of the direct condition used a 48-token
+budget on the assumption the model would comply with "give only the final
+answer". It does not. 98% of GSM8K direct responses hit the cap mid-sentence
+and the 7% accuracy that produced was an artifact. One response was even
+scored correct because the fallback parser picked up an intermediate value
+from cut-off arithmetic. Recomputing parse and truncation rates from stored
+responses is what surfaced it, and it is why `scripts/06_diagnostics.py`
+exists.
+
+**Further limitations.** `boxed%` is computed from a stored 1500-character
+tail while accuracy uses the full response, so the decomposition columns do
+not multiply exactly. The calibration hook ablates every position in a chunk
+while the experiment hook ablates single generated positions, so the absolute
+agreement figures characterise a slightly different intervention from the one
+that produced the accuracy numbers; both bands are calibrated identically, so
+the comparison between them is unaffected. DESIGN.md pre-registered a 32-token
+direct cap; 48 was used. Mean KL is KL(clean || ablated).

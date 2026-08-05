@@ -127,16 +127,12 @@ and 1.73x to 1.19x on MATH-500 - That shrinks the gap but does not close it, and
 
 **The direct condition is not direct.** Told to give only the final answer,
 Qwen3-4B reasons anyway: 120 tokens against 267 for the CoT prompt, and
-identical clean accuracy (0.920). So what I actually varied was how much reasoning it wrote, not whether it reasoned at all. My first run capped direct
-responses at 48 tokens; 98% hit it mid-sentence and the resulting 7% accuracy
-was truncation, not inability. I found this by recomputing truncation rates
-from stored responses rather than trusting the first accuracy table.
+identical clean accuracy (0.920). So what I actually varied was how much reasoning it wrote, not whether it reasoned at all. My first run capped direct responses at 48 tokens. 98% of them hit that cap mid-sentence, so the 7% accuracy I first recorded was truncation rather than inability. I only caught it by recomputing truncation rates from the stored responses instead of trusting the accuracy table (APPENDIX.md).
 
 **AIME is unusable, and was only run at L24-31.** No AIME cell was run at
-L29-34, the band where the ablation has a measurable effect. At 2048 tokens clean accuracy is 2/30 with 50-77% still
-truncated. It confounds difficulty with truncation and supports no conclusion.
+L29-34, the band where the ablation has a measurable effect. Even at 2048 tokens clean accuracy is 2/30 with 50-77% still truncated, so difficulty and truncation are hopelessly mixed and I draw nothing from it.
 
-![band comparison](figures/fig2_band_comparison.png)
+
 
 ## 5. Analysis of results
 
