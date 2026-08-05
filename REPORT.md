@@ -93,7 +93,7 @@ tail is dominated by a repeated 1-3 word n-gram (`scripts/13_degeneracy.py`):
 | MATH-500 random L29-34 | 40 | **0** |
 | GSM8K J-space k=50, L24-31 | 4 | **0** |
 
-Truncation on its own does not explain this. the clean and random cells truncate at 43%
+Truncation on its own does not explain this: the clean and random cells truncate at 43%
 and 40% with zero degenerate responses, and the k=50 cell at L24-31 is a larger
 perturbation by KL (0.539 vs 0.420) with zero. Whatever causes the loops looks specific to the late band. Among responses that do finish, accuracy stays near
 clean (0.848 vs 0.929 on GSM8K), so what breaks is coherent continuation rather
