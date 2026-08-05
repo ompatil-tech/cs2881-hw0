@@ -1,15 +1,17 @@
-\usepackage[margin=0.65in,top=0.6in,bottom=0.6in]{geometry}
+\usepackage[margin=0.6in,top=0.55in,bottom=0.55in]{geometry}
 \usepackage{titlesec}
-\titlespacing*{\section}{0pt}{4pt}{2pt}
-\titlespacing*{\subsection}{0pt}{3pt}{1pt}
-\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.5em}{}
-\setlength{\parskip}{2pt}
+\titlespacing*{\section}{0pt}{3pt}{1pt}
+\titleformat{\section}{\normalfont\bfseries}{\thesection}{0.4em}{}
+\setlength{\parskip}{1pt}
 \setlength{\parindent}{0pt}
 \usepackage{setspace}
-\setstretch{0.92}
+\setstretch{0.90}
 \usepackage{caption}
-\captionsetup{font=small,skip=2pt}
+\captionsetup{font=footnotesize,skip=1pt}
 \usepackage{float}
 \let\origfigure\figure
 \let\endorigfigure\endfigure
-\renewenvironment{figure}[1][2] {\expandafter\origfigure\expandafter[H]} {\endorigfigure}
+\renewenvironment{figure}[1][2]{\expandafter\origfigure\expandafter[H]}{\endorigfigure}
+\usepackage{booktabs}
+\renewcommand{\arraystretch}{0.92}
+\AtBeginDocument{\small}
