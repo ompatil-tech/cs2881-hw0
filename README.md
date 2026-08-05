@@ -265,9 +265,13 @@ for DS in gsm8k math500; do
 done
 ```
 
-Swap --lo 24 --hi 31 for the other band, add --max_new 512 for the direct
-reruns and --max_new 2048 for the large-budget runs, and use --n 30 for AIME
-(L24-31 only).
+Swap --lo 24 --hi 31 for the other band. The direct reruns and the
+large-budget runs need a matching filename as well as the flag: --max_new 512
+with _cap512_ in --out for the direct reruns, and --max_new 2048 with _cap2048_
+for the 2048 cells (GSM8K CoT jspace, MATH-500 CoT clean and jspace, AIME CoT).
+Left as-is the loop above reproduces the retracted 48-token direct condition,
+since --max_new defaults to 48 for the direct prompt. AIME is --n 30, L24-31
+only.
 
 **Calibration sweep 1** (sweep 2 is what slurm/calibrate.sh runs by default):
 
