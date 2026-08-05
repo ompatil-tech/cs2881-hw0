@@ -110,9 +110,9 @@ Ablated runs lengthen (267->374 tokens on GSM8K, 398->487 on MATH-500) and
 truncate (1%->55%). These conditional accuracies come from just 10 and 46 responses and their intervals overlap the clean ones, so I would not lean on them.
 
 **A larger budget does not rescue it.** At 2048 tokens the ablated model
-consumes 1316 and 1829 tokens and stays at 0.400 and 0.130, while the clean
-model recovers (MATH-500 0.550 -> 0.760, truncation 43% -> 6%). Budget-matched,
-the MATH-500 comparison is 0.760 vs 0.130.
+burns 1316 and 1829 tokens and still scores 0.400 and 0.130, while the clean
+model recovers (MATH-500 0.550 to 0.760, truncation 43% to 6%). Budget-matched,
+MATH-500 is 0.760 clean against 0.130 ablated.
 
 **H1: chain of thought was more vulnerable, not less** (band L29-34, 512):
 
@@ -125,14 +125,15 @@ CoT generates ~2x the tokens and so absorbs ~2x the ablation events.
 Normalising by generated tokens moves the ratio from 2.68x to 1.23x on GSM8K
 and 1.73x to 1.19x on MATH-500 - That shrinks the gap but does not close it, and the thing I am dividing by is itself changed by the ablation.
 
-**The direct condition is not direct.** Told to give only the final answer,
-Qwen3-4B reasons anyway: 120 tokens against 267 for the CoT prompt, and
-identical clean accuracy (0.920). So what I actually varied was how much reasoning it wrote, not whether it reasoned at all. My first run capped direct responses at 48 tokens. 98% of them hit that cap mid-sentence, so the 7% accuracy I first recorded was truncation rather than inability. I only caught it by recomputing truncation rates from the stored responses instead of trusting the accuracy table (APPENDIX.md).
-
-**AIME is unusable, and was only run at L24-31.** No AIME cell was run at
-L29-34, the band where the ablation has a measurable effect. Even at 2048 tokens clean accuracy is 2/30 with 50-77% still truncated, so difficulty and truncation are hopelessly mixed and I draw nothing from it.
-
-
+**The direct condition is not direct, and AIME is unusable.** Told to give
+only the final answer, Qwen3-4B reasons anyway - 120 tokens against 267 for the
+CoT prompt, and the same clean accuracy - so what I varied was how much
+reasoning it wrote, not whether it reasoned. My first run capped direct
+responses at 48 tokens and 98% hit that cap mid-sentence, which is where the 7%
+I first recorded came from; I caught it by recomputing truncation rates rather
+than trusting the accuracy table. AIME ran only at L24-31, and even at 2048
+tokens clean accuracy is 2/30 with most responses truncated, so it supports
+nothing. Both are detailed in APPENDIX.md.
 
 ## 5. Analysis of results
 
@@ -150,49 +151,41 @@ maximising the J-space-versus-random contrast, and then report that contrast
 as a finding. The math outcome was not selected for - no math data entered the
 band choice - but the control's null partly was.
 
-*Location matters more than magnitude.* Comparing L24-31 and L29-34 at k=10
-is confounded: similar mean KL (0.426 vs 0.420) but different calibrated
-strength (0.635 vs 0.515 agreement), different band widths, and mean KL itself
-deflates when an ablated run locks into repetition. So I matched strength at
-fixed location instead, sweeping k at L24-31 with the exclusion rule until
+*Location matters more than magnitude.* Comparing the two bands at k=10 is
+confounded - similar mean KL but different calibrated strength, different
+widths, and KL itself deflates once a run locks into repetition. So I matched
+strength at fixed location instead, sweeping k at L24-31 until wikitext
 agreement matched L29-34's:
 
-| condition | wikitext agreement | mean KL | GSM8K CoT accuracy |
+| condition | agreement | mean KL | GSM8K CoT accuracy |
 |---|---|---|---|
 | clean | 1.000 | - | 0.920 [.850,.959] |
 | L24-31, k=10 | 0.635 | 0.426 | 0.920 [.850,.959] |
 | **L24-31, k=50** | **0.523** | **0.539** | **0.820** [.733,.883] |
 | L29-34, k=10 | 0.515 | 0.420 | 0.410 [.319,.508] |
 
-At matched strength the earlier band removes five times as many directions and
-perturbs the distribution more (KL 0.539 vs 0.420), yet accuracy falls only to
-0.820 against 0.410, with non-overlapping intervals. So the size of the perturbation is not what predicts the damage. Where you apply it is. The two cells are matched on wikitext agreement
-to within measurement error (0.523 vs 0.515; binomial SE ~0.006 over 6,144
-positions) and the earlier band is the larger perturbation by KL, yet it is far
-less damaging. Two caveats. The bands still differ in width (8 layers vs 6), so
-location is not cleanly isolated. And matching total agreement does not match
-selectivity: at L24-31 k=50 a random ablation of the same size already costs
-0.375 of the 0.477 agreement lost, against 0.151 of 0.485 at L29-34 - so the
-late band is a substantially more targeted perturbation of the same total size.
-This shows the effect is location-specific rather than magnitude-driven; the
-targeted-versus-generic question is answered separately by the random control.
+The two are matched on agreement to within measurement error (SE ~0.006 over
+6,144 positions) and the earlier band is the larger perturbation by KL, yet it
+does far less damage. So the size of the perturbation is not what predicts the
+damage; where you apply it is. Two caveats. The bands differ in width (8 layers
+vs 6), so location is not cleanly isolated. And matched total agreement is not
+matched selectivity: at L24-31 k=50 a random ablation of the same size already
+costs 0.375 of the 0.477 agreement lost, against 0.151 of 0.485 at L29-34, so
+the late band is the more targeted perturbation of the two.
 
 *The failure is degenerate repetition, which cuts against the workspace
 reading.* At 0.515 agreement the ablated model disagrees with the clean one on
 nearly half of next-token predictions on ordinary text, and on 46/100 GSM8K and
-65/100 MATH-500 items the output collapses into a loop. That is the signature
-of broad degradation, not of a specific reasoning deficit - a possibility I
-flagged in `HYPOTHESIS.md`, citing the paper's note that on their smallest
-model ablation degrades coherence before producing qualitative change. Two
-things complicate the flat degradation reading: the same-size random control
-produces zero degeneracy, and a larger perturbation at L24-31 also produces
-zero. But there is also a mechanical account I cannot rule out. Inside a loop
-the clean teacher-forced reference predicts the loop's continuation, so those
-tokens are protected by the exclusion rule, while the ablation removes the
-strongest directions the model is leaning toward but not yet saying - the
-escape routes. The intervention may be structurally biased to make repetition
-absorbing. My pre-registered per-position logging of ablated directions, which
-I did not implement, is the test.
+65/100 MATH-500 items the output collapses into a loop. That looks like broad
+degradation rather than a specific reasoning deficit, which is what I flagged in
+HYPOTHESIS.md after the paper's note that on their smallest model ablation
+degrades coherence first. Two things complicate that reading: the same-size
+random control produces zero degeneracy, and so does a larger perturbation at
+L24-31. But there is a mechanical account I cannot rule out. Inside a loop the
+clean reference predicts the loop's continuation, so those tokens are shielded
+by the exclusion rule while the ablation strips the strongest directions the
+model has not yet said - the escape routes. My pre-registered per-position
+logging, which I never implemented, is the test.
 
 *"The core dissociation replicates" is not yet earned.* The capability battery
 that would separate a selective workspace effect from broad degradation -
@@ -210,16 +203,13 @@ flat-to-opposite, and AIME contributed nothing.
 that per-item churn was greedy-decoding noise. Both were artifacts of a band
 too weak to show any effect. A null at one ablation strength tells you nothing until you have shown the ablation can do anything at all.
 
-**Other limitations.** Generation is not reproducible across GPU types: the
-clean runs at the two bands are the identical computation and returned 0.53
-and 0.55 on MATH-500 CoT, an empirical noise floor of ~2 points that my Wilson
-intervals do not capture. The answer parser falls back to the last number in
-the text, which gives truncated responses a free guess and biases measured
-damage downward. Problems are the first N of each split. `boxed%` is computed
-from a stored 1500-character tail while accuracy uses the full response, so
-the decomposition columns do not multiply exactly. Two pre-registered items
-were not attempted: a strategy-first prompt (H3) and per-position logging of
-ablated directions.
+**Other limitations.** Generation is not reproducible across GPU types - the
+clean runs at the two bands are the same computation and returned 0.53 and 0.55
+on MATH-500 CoT, a noise floor of ~2 points my intervals do not capture. The
+parser falls back to the last number in the text, which hands truncated
+responses a free guess and pushes measured damage down. Problems are the first
+N of each split. Two pre-registered items went unattempted: a strategy-first
+prompt (H3) and per-position logging of ablated directions. More in APPENDIX.md.
 
 **What I would test next.** A norm-matched control. The paper's task battery,
 where classification and one-step recall should survive while multi-hop
