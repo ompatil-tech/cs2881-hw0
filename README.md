@@ -64,15 +64,12 @@ most closely.
 
 ## External links
 
-- Paper: Verbalizable Representations Form a Global Workspace in Language Models
-  (Anthropic, Transformer Circuits, July 2026) - https://transformer-circuits.pub/
-- Course: https://boazbk.github.io/mltheoryseminar/
-- Homework Zero: https://boazbk.github.io/mltheoryseminar/hw0-2026/
+- Paper: Verbalizable Representations Form a Global Workspace in Language
+  Models (Anthropic, Transformer Circuits, July 2026)
+- Course and Homework Zero: https://boazbk.github.io/mltheoryseminar/hw0-2026/
 - Model: https://huggingface.co/Qwen/Qwen3-4B
-- GSM8K: https://huggingface.co/datasets/openai/gsm8k
-- MATH-500: https://huggingface.co/datasets/HuggingFaceH4/MATH-500
-- AIME 2024: https://huggingface.co/datasets/HuggingFaceH4/aime_2024
-- Wikitext (calibration): https://huggingface.co/datasets/Salesforce/wikitext
+- Datasets: `openai/gsm8k`, `HuggingFaceH4/MATH-500`,
+  `HuggingFaceH4/aime_2024`, `Salesforce/wikitext` (all on Hugging Face)
 
 ## Prompts
 

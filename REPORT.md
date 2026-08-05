@@ -123,7 +123,7 @@ MATH-500 is 0.760 clean against 0.130 ablated.
 
 CoT generates ~2x the tokens and so absorbs ~2x the ablation events.
 Normalising by generated tokens moves the ratio from 2.68x to 1.23x on GSM8K
-and 1.73x to 1.19x on MATH-500 - That shrinks the gap but does not close it, and the thing I am dividing by is itself changed by the ablation.
+and 1.73x to 1.19x on MATH-500. That shrinks the gap but does not close it, and the thing I am dividing by is itself changed by the ablation.
 
 **The direct condition is not direct, and AIME is unusable.** Told to give
 only the final answer, Qwen3-4B reasons anyway - 120 tokens against 267 for the
