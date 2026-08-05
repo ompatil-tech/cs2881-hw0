@@ -51,8 +51,7 @@ stronger perturbation than the heaviest setting the paper characterises
 (0.65), so my main condition is outside the range they describe. And the
 calibration table in section 4 is stitched from two sweeps: L17-26 and L24-31
 come from the first, L29-34 from the second. The band list in
-`02_calibrate_bands.py` was overwritten between the two runs, so the script as
-committed reproduces only the second sweep. Both output files are in the
+`02_calibrate_bands. The script now takes a --bands argument, so both sweeps are reproducible; the exact band lists are in README.md. Both output files are in the
 repository.
 
 **How much the exclusion rule matters.** A later sweep over k at L24-31
