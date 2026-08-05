@@ -155,7 +155,7 @@ maximising the J-space-versus-random contrast, and then report that contrast
 as a finding. The math outcome was not selected for - no math data entered the
 band choice - but the control's null partly was.
 
-*Location matters more than magnitude.* Comparing the two bands at k=10 is
+*Location vs magnitude: unresolved.* Comparing the two bands at k=10 is
 confounded - similar mean KL but different calibrated strength, different
 widths, and KL itself deflates once a run locks into repetition. So I matched
 strength at fixed location instead, sweeping k at L24-31 until wikitext
