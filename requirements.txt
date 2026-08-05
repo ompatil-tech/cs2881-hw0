@@ -1,8 +1,15 @@
-# versions used for the committed results
-torch==2.5.1+cu121   # --index-url https://download.pytorch.org/whl/cu121
+# Environment used for the committed results.
+# Python 3.13.5, CUDA 12.1, single A40-class GPU.
+#
+# torch is pinned to a CUDA-12.1 build, which is not on PyPI, so the
+# extra index below is required for a plain `pip install -r requirements.txt`.
+
+--extra-index-url https://download.pytorch.org/whl/cu121
+
+torch==2.5.1+cu121
 transformers==5.14.1
 datasets==5.0.0
+
+# not pinned: any recent version works
 accelerate
-numpy
-pandas
 matplotlib
