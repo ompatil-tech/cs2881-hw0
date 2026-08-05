@@ -1,5 +1,6 @@
 {
   "band": "L24-31",
+  "_note": "Direct rows come from the retracted 48-token run; this script skips the cap512 reruns the report uses. The protection rows here are therefore stale - see scripts/07_rerun_summary.py and 10_h1_analysis.py, which produce the report's H1 table.",
   "cells": {
     "aime|cot|clean": {
       "n": 30,

@@ -177,7 +177,7 @@ committed outputs of those earlier sweeps.
 | figures/fig1_main_effect.png, fig2_band_comparison.png | `python scripts/08_plots.py` |
 | Section 5 matched-strength table | `results/calib_excl_k*.json` + the k=50 run above |
 | Section 4 degeneracy table | `python scripts/13_degeneracy.py` |
-| report.pdf | `pandoc REPORT.md -o report.pdf --pdf-engine=xelatex -V geometry:margin=1in` |
+| report.pdf | `pandoc REPORT.md -o report.pdf --pdf-engine=xelatex -H compact.tex -V fontsize=10pt` |
 
 Cross-checks:
 

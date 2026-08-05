@@ -79,6 +79,11 @@ for ds in ("gsm8k","math500","aime"):
 print("  no structural failures" if bad==0 else f"  {bad} structural failure(s)")
 
 json.dump({"band":BAND,
+           "_note":("Direct rows come from the retracted 48-token run; this "
+                    "script skips the cap512 reruns the report uses. The "
+                    "protection rows here are therefore stale - see "
+                    "scripts/07_rerun_summary.py and 10_h1_analysis.py, "
+                    "which produce the report's H1 table."),
            "cells":{"|".join(k):v for k,v in cells.items()},
            "summary":{"|".join(k):v for k,v in summ.items()}},
           open(f"results/summary_{BAND}.json","w"), indent=2, default=float)
