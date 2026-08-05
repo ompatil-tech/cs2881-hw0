@@ -96,7 +96,10 @@ tail is dominated by a repeated 1-3 word n-gram (`scripts/13_degeneracy.py`):
 Truncation on its own does not explain this: the clean and random cells truncate at 43%
 and 40% with zero degenerate responses, and the k=50 cell at L24-31 is a larger perturbation by KL (0.539 vs 0.420) with
 zero - though smaller by the J-space-specific measure (see section 5), so this
-is not clean evidence that lateness itself causes the loops. Whatever causes the loops looks specific to the late band. Among responses that do finish, accuracy stays near
+is not clean evidence that lateness itself causes the loops; what causes them
+is unresolved. The paper reports the same qualitative pattern independently -
+larger k and later layer ranges tend to impair coherence - which lumps k in with
+lateness rather than isolating either. Among responses that do finish, accuracy stays near
 clean (0.848 vs 0.929 on GSM8K), so what breaks is coherent continuation rather
 than arithmetic.
 
@@ -173,11 +176,12 @@ vs 6), so location is not cleanly isolated. And matched total agreement is not
 matched selectivity: at L24-31 k=50 a random ablation of the same size already
 costs 0.375 of the 0.477 agreement lost, against 0.151 of 0.485 at L29-34, so the late band is the more targeted perturbation of the two. Subtracting,
 the J-space-specific component is 0.102 of agreement lost at L24-31 k=50 against
-0.334 at L29-34, which is 3.3x larger for 2x the damage. So a magnitude account
-on the specific component is not excluded - my design matched total agreement,
-not specific agreement, and the confound I set out to remove has moved rather
-than gone. The paper reports the same qualitative pattern independently: larger
-k and later layer ranges tend to impair coherence.
+0.334 at L29-34 - 3.3x larger, for a 5.1x larger accuracy drop (0.510 against
+0.100). The scaling is super-linear, so specific magnitude does not cleanly
+account for the gap either. Neither a pure location account nor a pure
+specific-magnitude account survives this comparison: my design matched total
+agreement, not specific agreement, and the confound I set out to remove has
+moved rather than gone.
 
 *The failure is degenerate repetition, which cuts against the workspace
 reading.* At 0.515 agreement the ablated model disagrees with the clean one on

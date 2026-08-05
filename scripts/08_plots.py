@@ -27,7 +27,7 @@ LBL  = ["clean", "J-space\nablation", "random\ncontrol"]
 COL  = ["#4C72B0", "#C44E52", "#8C8C8C"]
 
 # ---- Figure 1: main effect, CoT at L29-34 ----
-fig, axes = plt.subplots(1, 2, figsize=(9, 4))
+fig, axes = plt.subplots(1, 2, figsize=(8, 3))
 for ax, ds, title in zip(axes, ["gsm8k", "math500"],
                          ["GSM8K (chain of thought)", "MATH-500 (chain of thought)"]):
     vals, errs = [], [[], []]
@@ -49,7 +49,7 @@ print("wrote figures/fig1_main_effect.png")
 
 # ---- Figure 2: same perturbation, different outcome ----
 bands = ["L24-31", "L29-34"]
-fig, (a1, a2) = plt.subplots(1, 2, figsize=(9, 4))
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(8, 3))
 x = range(len(bands))
 
 kls = [load(f"results/gsm8k_cot_jspace_{b}.jsonl")["kl"] for b in bands]
@@ -67,9 +67,9 @@ for j, c in enumerate(COND):
            label=LBL[j].replace("\n", " "))
 a2.set_xticks(list(x)); a2.set_xticklabels(bands)
 a2.set_ylabel("accuracy"); a2.set_ylim(0, 1.30)
-a2.set_title("The behavioural effect is not", fontsize=11)
+a2.set_title("Accuracy differs sharply", fontsize=11)
 a2.legend(fontsize=8, loc="upper left"); a2.grid(axis="y", alpha=0.3)
-fig.suptitle("GSM8K chain of thought: location vs magnitude: see report section 5 for the caveat",
+fig.suptitle("GSM8K chain of thought: location vs magnitude - see report section 5 for the caveat",
              fontsize=12)
 fig.tight_layout()
 fig.savefig("figures/fig2_band_comparison.png", dpi=160)

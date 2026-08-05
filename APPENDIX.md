@@ -75,8 +75,7 @@ and L29-34 (stronger). k=10. Datasets: `openai/gsm8k[main/test]` (100),
 AIME I+II 2024). Calibration text: `Salesforce/wikitext[wikitext-103-raw-v1/test]`.
 Full settings and reproduction steps in `README.md`.
 
-Before running anything I verified the hooks: the forward pass is bit-exact
-reproducible, the projection is actually removed (residual 1.9e-05, bf16
+Before running anything I verified the hooks: the forward pass is bit-exact reproducible on a fixed GPU type, the projection is actually removed (residual 1.9e-05, bf16
 rounding), and the modified tensor is consumed by later layers (logits move by
 3.2). That last check matters -- a hook whose return value is silently ignored
 produces a clean-looking experiment that measures nothing.

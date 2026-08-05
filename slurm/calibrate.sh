@@ -11,4 +11,6 @@ module load python cuda
 source /oscar/scratch/$USER/hw0_env/bin/activate
 export HF_HOME=/oscar/scratch/$USER/hf_cache
 cd ~/cs2881-hw0
-python -u scripts/02_calibrate_bands.py --out results/calibration_late.json
+SWEEP2="26-29,28-31,30-33,32-35,26-31,28-33,24-27,25-30,27-32,29-34,24-31,26-35"
+BANDS="${1:-$SWEEP2}"
+python -u scripts/02_calibrate_bands.py --bands "$BANDS" --out results/calibration_late.json
