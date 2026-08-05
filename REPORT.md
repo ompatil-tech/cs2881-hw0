@@ -94,8 +94,9 @@ tail is dominated by a repeated 1-3 word n-gram (`scripts/13_degeneracy.py`):
 | GSM8K J-space k=50, L24-31 | 4 | **0** |
 
 Truncation on its own does not explain this: the clean and random cells truncate at 43%
-and 40% with zero degenerate responses, and the k=50 cell at L24-31 is a larger
-perturbation by KL (0.539 vs 0.420) with zero. Whatever causes the loops looks specific to the late band. Among responses that do finish, accuracy stays near
+and 40% with zero degenerate responses, and the k=50 cell at L24-31 is a larger perturbation by KL (0.539 vs 0.420) with
+zero - though smaller by the J-space-specific measure (see section 5), so this
+is not clean evidence that lateness itself causes the loops. Whatever causes the loops looks specific to the late band. Among responses that do finish, accuracy stays near
 clean (0.848 vs 0.929 on GSM8K), so what breaks is coherent continuation rather
 than arithmetic.
 
@@ -170,8 +171,13 @@ does far less damage. So the size of the perturbation is not what predicts the
 damage; where you apply it is. Two caveats. The bands differ in width (8 layers
 vs 6), so location is not cleanly isolated. And matched total agreement is not
 matched selectivity: at L24-31 k=50 a random ablation of the same size already
-costs 0.375 of the 0.477 agreement lost, against 0.151 of 0.485 at L29-34, so
-the late band is the more targeted perturbation of the two.
+costs 0.375 of the 0.477 agreement lost, against 0.151 of 0.485 at L29-34, so the late band is the more targeted perturbation of the two. Subtracting,
+the J-space-specific component is 0.102 of agreement lost at L24-31 k=50 against
+0.334 at L29-34, which is 3.3x larger for 2x the damage. So a magnitude account
+on the specific component is not excluded - my design matched total agreement,
+not specific agreement, and the confound I set out to remove has moved rather
+than gone. The paper reports the same qualitative pattern independently: larger
+k and later layer ranges tend to impair coherence.
 
 *The failure is degenerate repetition, which cuts against the workspace
 reading.* At 0.515 agreement the ablated model disagrees with the clean one on
@@ -191,6 +197,12 @@ logging, which I never implemented, is the test.
 that would separate a selective workspace effect from broad degradation -
 classification and one-step recall surviving while multi-hop reasoning collapses
 - is the next experiment, not a finished one.
+
+**An alternative explanation for H1 I cannot rule out.** I ablate generated
+positions only, where the paper ablates at every token position. Sparing the
+prompt spares comprehension-phase computation, which is proportionally more of
+the direct condition's work, so the deviation biases against exactly the
+asymmetry H1 predicted.
 
 **H1 is disconfirmed; H2's premise failed with it.** Protection is negative on
 both datasets. I pre-registered the exposure confound as a reason a

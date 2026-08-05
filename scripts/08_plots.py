@@ -69,7 +69,7 @@ a2.set_xticks(list(x)); a2.set_xticklabels(bands)
 a2.set_ylabel("accuracy"); a2.set_ylim(0, 1.30)
 a2.set_title("The behavioural effect is not", fontsize=11)
 a2.legend(fontsize=8, loc="upper left"); a2.grid(axis="y", alpha=0.3)
-fig.suptitle("GSM8K chain of thought: location of the ablation matters, magnitude does not",
+fig.suptitle("GSM8K chain of thought: location vs magnitude: see report section 5 for the caveat",
              fontsize=12)
 fig.tight_layout()
 fig.savefig("figures/fig2_band_comparison.png", dpi=160)

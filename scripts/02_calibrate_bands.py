@@ -14,6 +14,8 @@ ap.add_argument("--model", default="Qwen/Qwen3-4B")
 ap.add_argument("--n_chunks", type=int, default=24)
 ap.add_argument("--seq_len", type=int, default=256)
 ap.add_argument("--k", type=int, default=10)
+ap.add_argument("--bands", default="24-31",
+                help="comma-separated lo-hi pairs, e.g. 17-26,24-31,29-34")
 ap.add_argument("--seed", type=int, default=1234)
 ap.add_argument("--out", default="results/calibration.json")
 a = ap.parse_args()
@@ -39,7 +41,8 @@ chunks = [c for c in chunks if len(c) == a.seq_len]
 print(f"{len(chunks)} chunks x {a.seq_len} tokens", flush=True)
 
 BANDS = {}
-for lo, hi in [(24,31)]:
+for spec in a.bands.split(","):
+    lo, hi = (int(x) for x in spec.split("-"))
     BANDS[f"L{lo}-{hi}"] = (lo, min(hi, L-1))
 
 def make_hook(excl, mode, gen):

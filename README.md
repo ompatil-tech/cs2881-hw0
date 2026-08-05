@@ -38,7 +38,7 @@ datasets 5.0.0. Run on Brown's Oscar cluster, one GPU per job (A40 / mixed).
 Settings:
 - k = 10 directions ablated per position
 - bands L24-31 (main) and L29-34 (stronger, from calibration)
-- greedy decoding, temperature 0, bit-exact reproducible
+- greedy decoding, temperature 0, bit-exact reproducible on a fixed GPU type
 - thinking mode disabled (`enable_thinking=False`) for every run
 - max new tokens: 512 for chain of thought, 48 for direct in the first pass,
   512 for the direct rerun
@@ -200,6 +200,7 @@ python scripts/11_final_check.py  # pre-submission gate, exits nonzero on failur
 | `08_plots.py` | both report figures |
 | `09_validate.py` | recomputes report claims from raw data |
 | `10_h1_analysis.py` | protection, exposure adjustment, answer-production decomposition |
+| `13_degeneracy.py` | repetition-loop detection in stored response tails |
 | `11_final_check.py` | pre-submission gate over deliverables, claims, git state |
 | `12_calibrate_k.py` | k sweep at L24-31 without the exclusion rule |
 

@@ -87,7 +87,7 @@ produces a clean-looking experiment that measures nothing.
 J-space ablation degrades top-1 agreement than the random control - rises
 sharply toward the end of the model:
 
-| band | J-space agreement | random | ratio |
+| band | J-space agreement | random | ratio = (1-J)/(1-random) |
 |---|---|---|---|
 | L17-26 | 0.724 | 0.753 | 1.12x |
 | L24-31 | 0.635 | 0.802 | 1.84x |
