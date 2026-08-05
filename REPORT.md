@@ -94,7 +94,7 @@ tail is dominated by a repeated 1-3 word n-gram (`scripts/13_degeneracy.py`):
 | MATH-500 random L29-34 | 40 | **0** |
 | GSM8K J-space k=50, L24-31 | 4 | **0** |
 
-Truncation alone is not the cause: the clean and random cells truncate at 43%
+Truncation on its own does not explain this. the clean and random cells truncate at 43%
 and 40% with zero degenerate responses, and the k=50 cell at L24-31 is a larger
 perturbation by KL (0.539 vs 0.420) with zero. Degeneration is specific to
 late-band J-space ablation. Among responses that do finish, accuracy stays near
@@ -113,10 +113,9 @@ truncate (1%->55%). The conditional accuracies rest on 10 and 46 responses and
 their intervals overlap the clean ones; they are suggestive, not decisive.
 
 **A larger budget does not rescue it.** At 2048 tokens the ablated model
-consumes 1316 (GSM8K) and 1829 (MATH-500) tokens and stays at 0.400 and 0.130.
-The clean model does recover: MATH-500 rises 0.550 -> 0.760 with truncation
-falling 43% -> 6%. With both at 2048 the fair MATH-500 comparison is 0.760 vs
-0.130.
+consumes 1316 and 1829 tokens and stays at 0.400 and 0.130, while the clean
+model recovers (MATH-500 0.550 -> 0.760, truncation 43% -> 6%). Budget-matched,
+the MATH-500 comparison is 0.760 vs 0.130.
 
 **H1: chain of thought was more vulnerable, not less** (band L29-34, 512):
 
@@ -205,13 +204,10 @@ escape routes. The intervention may be structurally biased to make repetition
 absorbing. My pre-registered per-position logging of ablated directions, which
 I did not implement, is the test.
 
-*"The core dissociation replicates" is not yet earned.* At 0.515 agreement the
-ablated model disagrees with the clean one on nearly half of next-token
-predictions on ordinary text. Rambling and failing to terminate is also the
-signature of a broadly degraded model - a possibility I flagged in
-`HYPOTHESIS.md`, citing the paper's note that on their smallest model ablation
-degrades coherence before producing qualitative change. The capability battery
-that would separate the readings is the next experiment, not a finished one.
+*"The core dissociation replicates" is not yet earned.* The capability battery
+that would separate a selective workspace effect from broad degradation -
+classification and one-step recall surviving while multi-hop reasoning collapses
+- is the next experiment, not a finished one.
 
 **H1 is disconfirmed; H2's premise failed with it.** Protection is negative on
 both datasets. I pre-registered the exposure confound as a reason a
